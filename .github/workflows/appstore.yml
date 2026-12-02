@@ -26,7 +26,7 @@ on:
 
 jobs:
   appstore:
-    runs-on: macos-latest
+    runs-on: macos-15
     defaults:
       run:
         working-directory: ios-app
