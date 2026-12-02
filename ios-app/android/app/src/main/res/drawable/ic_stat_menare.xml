@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: white minaret silhouette (from public/icons/icon.svg) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <group android:translateX="0" android:translateY="3">
+        <path android:fillColor="#FFFFFF" android:pathData="M36.5,72h27v3h-27z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M38,74.5h24v14h-8v-7Q50,76.5 46,81.5v7h-8z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M42,72L58,72L56.5,40L43.5,40Z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M43.5,40.2L56.5,40.2L60.5,35.5L39.5,35.5Z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M38,33.6h24v2.4h-24z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M39.5,29.4h21v4.4h-21z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M45,19.5h10v10.2h-10z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M44,18.4h12v2h-12z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M44.6,18.6C46.2,14 48.4,11 50,7.6C51.6,11 53.8,14 55.4,18.6Z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M49.6,3.6h0.8v4.4h-0.8z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M48,2.2a2,2 0,1 0,4 0a2,2 0,1 0,-4 0z"/>
+    </group>
+</vector>
