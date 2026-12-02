@@ -1,0 +1,104 @@
+name: Build Menare Android app
+
+# Builds the Android app from ios-app/ (the same Capacitor project as the iPhone app).
+# - Always: a debug APK you can install directly on a phone (release "android-latest").
+# - When the upload-key secrets exist: a signed .aab for Google Play (workflow artifact + same release).
+# Secrets (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_B64       – the upload keystore file, base64
+#   ANDROID_KEYSTORE_PASSWORD  – keystore password
+#   ANDROID_KEY_ALIAS          – key alias
+#   ANDROID_KEY_PASSWORD       – key password
+# Design & Development Hemn A.Muhammad
+
+on:
+  push:
+    branches: [main, android-app]
+    paths: ['ios-app/**', 'public/**', '.github/workflows/build-android.yml']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version name shown on Google Play"
+        default: "1.1"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ios-app
+    env:
+      VERSION_NAME: ${{ inputs.version || '1.1' }}
+      # Google Play needs a higher number on every upload
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install packages
+        run: npm ci || npm install
+
+      - name: Put the whole web app inside the Android app (works offline)
+        run: |
+          npm run copy-web
+          test -f www/index.html
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Upload key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "MENARE_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "Signing with the upload key"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret — building the debug APK only (no Google Play bundle)"
+          fi
+
+      - name: Build
+        working-directory: ios-app/android
+        env:
+          MENARE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MENARE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          MENARE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          TASKS="assembleDebug"
+          [ -n "$MENARE_KEYSTORE" ] && TASKS="$TASKS bundleRelease"
+          ./gradlew $TASKS -PversionCode=$VERSION_CODE -PversionName=$VERSION_NAME --no-daemon
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk ../out/Menare.apk
+          if [ -n "$MENARE_KEYSTORE" ]; then cp app/build/outputs/bundle/release/app-release.aab ../out/Menare.aab; fi
+          ls -la ../out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Menare-android
+          path: ios-app/out/
+
+      - name: Publish as release "android-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest -y --cleanup-tag || true
+          gh release create android-latest out/* \
+            --title "منارە بۆ ئەندرۆید — ${VERSION_NAME} (${VERSION_CODE})" \
+            --notes "Menare.apk: ڕاستەوخۆ لەسەر مۆبایل دابمەزرێنە بۆ تاقیکردنەوە. Menare.aab (ئەگەر هەبێت): بۆ Google Play. Design & Development Hemn A.Muhammad"
+
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"

@@ -12,7 +12,13 @@
         "banner",
         "sound",
         "list"
-      ]
+      ],
+      "smallIcon": "ic_stat_menare",
+      "iconColor": "#E3A72F",
+      "sound": "adhan.wav"
     }
+  },
+  "android": {
+    "backgroundColor": "#102A55"
   }
 }
