@@ -1,0 +1,3 @@
+Prayer timetables in public/index.html (var TD) come from the Muslim Data database v2.7.0
+by Kosrat D. Ahmad, https://github.com/my-prayers/muslim-data-flutter, licensed under the Apache License 2.0 (see LICENSE).
+Changes: re-encoded for the app; three obvious hour typos corrected (Halabja 09-03 maghrib, Kalar and Kifri 04-21 sunrise).
