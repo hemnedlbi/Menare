@@ -215,6 +215,9 @@ if state(target) not in EDITABLE:
 builds = call("GET", "/v1/builds", params={
     "filter[app]": app_id, "filter[preReleaseVersion.version]": version,
     "sort": "-uploadedDate", "limit": 10})["data"]
+if builds and builds[0]["attributes"].get("processingState") == "PROCESSING":
+    sys.exit(f"Newest build {version} ({builds[0]['attributes']['version']}) is still processing at Apple "
+             "— run again in a few minutes so the newest build is the one submitted")
 ready = [b for b in builds if b["attributes"].get("processingState") == "VALID"
          and not b["attributes"].get("expired")]
 if not ready:
