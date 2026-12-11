@@ -20,9 +20,18 @@ on:
         type: boolean
         default: true
       screenshots:
-        description: "Also upload the App Store screenshots (appstore/screenshots, Kurdish set)"
+        description: "Also upload the App Store screenshots (Kurdish set for en-US/en-GB, Arabic set for ar-SA)"
         type: boolean
         default: true
+      listing:
+        description: "Keywords + languages from appstore/metadata: plan = only show, apply = create version if needed and write"
+        type: choice
+        options: [skip, plan, apply]
+        default: skip
+      submit:
+        description: "Attach the newest processed build of this version and submit it for App Review"
+        type: boolean
+        default: false
 
 jobs:
   appstore:
@@ -43,6 +52,7 @@ jobs:
           test -n "${{ secrets.ASC_KEY_P8 }}" || { echo "::error::Secret ASC_KEY_P8 is missing"; exit 1; }
 
       - name: Use newest stable Xcode
+        if: ${{ inputs.build }}
         run: |
           XC=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|rc' | sort -V | tail -1)
           echo "Using $XC"
@@ -50,18 +60,22 @@ jobs:
           xcodebuild -version
 
       - uses: actions/setup-node@v4
+        if: ${{ inputs.build }}
         with:
           node-version: 22
 
       - name: Install packages
+        if: ${{ inputs.build }}
         run: npm ci || npm install
 
       - name: Put the whole web app inside the iPhone app (works offline)
+        if: ${{ inputs.build }}
         run: |
           npm run copy-web
           test -f www/index.html
 
       - name: Sync Capacitor
+        if: ${{ inputs.build }}
         run: npx cap sync ios
 
       - name: API key file
@@ -109,12 +123,26 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
           echo "Uploaded build ${{ inputs.version }} (${{ github.run_number }}). It shows in App Store Connect → TestFlight after Apple processes it (5–30 min)."
 
+      - name: Version texts and languages (appstore/metadata)
+        if: ${{ inputs.listing != 'skip' }}
+        env:
+          VERSION: ${{ inputs.version }}
+          MODE: ${{ inputs.listing }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages "pyjwt[crypto]" || python3 -m pip install --quiet "pyjwt[crypto]"
+          python3 ../appstore/listing.py "$MODE" "$VERSION" "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+
       - name: Upload screenshots (iPhone 6.9")
         if: ${{ inputs.screenshots }}
         run: |
-          mkdir -p "$RUNNER_TEMP/shots/en-US"
-          cp ../appstore/screenshots/ckb-*.png "$RUNNER_TEMP/shots/en-US/"
-          ls "$RUNNER_TEMP/shots/en-US"
+          # Kurdish screenshots on the English pages (main audience), Arabic ones on the Arabic page
+          for loc in en-US en-GB ar-SA; do
+            test -d "../appstore/metadata/$loc" || continue
+            mkdir -p "$RUNNER_TEMP/shots/$loc"
+            case $loc in ar-*) set=ar ;; *) set=ckb ;; esac
+            cp ../appstore/screenshots/$set-*.png "$RUNNER_TEMP/shots/$loc/"
+          done
+          ls -R "$RUNNER_TEMP/shots"
           python3 -c 'import json,os;k=os.environ["RUNNER_TEMP"]+"/keys/";json.dump({"key_id":os.environ["ASC_KEY_ID"],"issuer_id":os.environ["ASC_ISSUER_ID"],"key":open(k+"AuthKey_"+os.environ["ASC_KEY_ID"]+".p8").read(),"in_house":False},open(k+"api_key.json","w"))'
           which fastlane || sudo gem install fastlane --no-document
           # an empty Deliverfile stops deliver from asking to set itself up
@@ -125,6 +153,14 @@ jobs:
             --screenshots_path "$RUNNER_TEMP/shots" --overwrite_screenshots true \
             --skip_binary_upload true --skip_metadata true --skip_app_version_update true \
             --submit_for_review false --run_precheck_before_submit false --force true
+
+      - name: Attach build and submit for App Review
+        if: ${{ inputs.submit }}
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages "pyjwt[crypto]" || python3 -m pip install --quiet "pyjwt[crypto]"
+          python3 ../appstore/listing.py submit "$VERSION" "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
 
       - name: Remove key
         if: always()
