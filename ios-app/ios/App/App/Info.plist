@@ -6,6 +6,12 @@
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+		<string>ckb</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>منارە</string>
 	<key>CFBundleExecutable</key>
@@ -27,7 +33,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>بۆ دیاریکردنی ئاراستەی قیبلە و دۆزینەوەی نزیکترین مزگەوت لە شوێنی ئێستات.</string>
+	<string>Menare uses your location to show the Qibla direction and to find the mosques nearest to you.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
