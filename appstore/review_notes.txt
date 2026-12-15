@@ -1,0 +1,5 @@
+Thank you for the review. This build of version 1.1.1 fixes both Guideline 4 issues from submission a62d8ef3-475c-4b7e-86f1-45038d8b1790:
+
+1. Permission requests in the app's language: the location permission text is now localized in English, Arabic and Kurdish (Sorani). On first launch the app asks the user to choose Kurdish, Arabic or English, and passes the same choice to iOS, so the app and its permission texts use the same language. The language can be changed later from the language menu at the top of the screen. Location is requested only when the user opens the Mosque tab or taps "Find my location" / "Use my location".
+
+2. Apple Maps: on iPhone and iPad, the Mosque tab now opens the native Apple Maps app — "Directions" (nearest mosque and the list), the map pop-ups, and "Search in Apple Maps". Google Maps remains only as an optional second choice.

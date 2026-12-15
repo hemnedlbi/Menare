@@ -61,6 +61,15 @@ def call(method, path, body=None, params=None):
         sys.exit(1)
 
 
+def try_call(method, path, body=None, params=None):
+    """Like call(), but a failure is only a warning (for optional steps)."""
+    try:
+        return call(method, path, body, params)
+    except SystemExit:
+        print(f"::warning::{method} {path} failed — going on")
+        return None
+
+
 def state(item):
     a = item["attributes"]
     return a.get("appVersionState") or a.get("state") or a.get("appStoreState") or ""
@@ -234,6 +243,21 @@ call("PATCH", f"/v1/appStoreVersions/{target['id']}/relationships/build",
      {"data": {"type": "builds", "id": build["id"]}})
 print("  attached to the version")
 
+# notes for the reviewer (appstore/review_notes.txt), e.g. what a resubmission fixes
+notes_file = Path(__file__).resolve().parent / "review_notes.txt"
+if notes_file.exists():
+    notes = notes_file.read_text(encoding="utf-8").strip()[:4000]
+    detail = try_call("GET", f"/v1/appStoreVersions/{target['id']}/appStoreReviewDetail")
+    detail = (detail or {}).get("data")
+    if detail:
+        ok = try_call("PATCH", f"/v1/appStoreReviewDetails/{detail['id']}", {"data": {
+            "type": "appStoreReviewDetails", "id": detail["id"], "attributes": {"notes": notes}}})
+    else:
+        ok = try_call("POST", "/v1/appStoreReviewDetails", {"data": {
+            "type": "appStoreReviewDetails", "attributes": {"notes": notes},
+            "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": target["id"]}}}}})
+    print("  review notes written" if ok else "  review notes NOT written")
+
 open_subs = call("GET", "/v1/reviewSubmissions", params={
     "filter[app]": app_id, "filter[platform]": "IOS",
     "filter[state]": "READY_FOR_REVIEW,UNRESOLVED_ISSUES"})["data"]
@@ -253,6 +277,12 @@ if not any((i.get("relationships", {}).get("appStoreVersion", {}).get("data") or
         "type": "reviewSubmissionItems", "relationships": {
             "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
             "appStoreVersion": {"data": {"type": "appStoreVersions", "id": target["id"]}}}}})
+# after a rejection the version item must be marked as fixed before sending it again
+for i in items:
+    if (i.get("attributes") or {}).get("state") in ("REJECTED", "UNRESOLVED_ISSUES"):
+        if try_call("PATCH", f"/v1/reviewSubmissionItems/{i['id']}", {"data": {
+                "type": "reviewSubmissionItems", "id": i["id"], "attributes": {"resolved": True}}}):
+            print(f"  item {i['id']} marked as resolved")
 done = call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {
     "type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})["data"]
 print(f"Submitted {version} for App Review — {done['attributes'].get('state')}")
