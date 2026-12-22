@@ -307,6 +307,27 @@ button,a,select,input,label{touch-action:manipulation}
 #rMark.done{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 #rMark.alt{background:var(--chip);color:var(--accent)}
 body.reading{overflow:hidden}
+/* recitation player: inside the reader above its buttons, or a small bar above the tabs */
+#pl{display:flex;align-items:center;gap:2px;background:var(--night);color:#fff;padding:6px 8px;flex:none}
+#pl[hidden]{display:none}
+#pl.mini{position:fixed;z-index:11;left:10px;right:10px;margin:0 auto;max-width:520px;bottom:calc(82px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#pl button{border:0;background:transparent;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pl .pb{width:42px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:1.45rem;line-height:1}
+#pl #pPlay{width:46px;background:#E3A72F;color:#102A55;border-radius:50%}
+#pl #pRep[aria-pressed="true"]{color:#F6CB66}
+#pl .pt1{flex:1;min-width:0;text-align:center;padding:2px 4px;line-height:1.45;font-size:.92rem;font-weight:400}
+#pl .pt1 span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pl .pt1 .p2{font-size:.76rem;color:#D3DCEA}
+body.hasplayer .wrap{padding-bottom:96px}
+#reader .ay.play{color:var(--accent)}
+#rPlay{color:var(--accent)}
+#rcPick{position:fixed;inset:0;z-index:60;background:rgba(6,12,26,.55);display:flex;align-items:flex-end;justify-content:center}
+#rcPick[hidden]{display:none}
+#rcPick .rc{width:100%;max-width:560px;max-height:82vh;overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:24px 24px 0 0;padding:16px 18px calc(18px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
+#rcPick .rc>b{font-size:1.15rem}
+#rcPick li button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;border:0;background:transparent;color:var(--ink);text-align:start;cursor:pointer;font-weight:700}
+#rcPick li button[aria-pressed="true"]{color:var(--accent)}
+#tPlay{margin-bottom:10px;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .tabbar button{min-width:0}
 @media (max-width:480px){.tabbar .in{gap:1px}.tabbar button{font-size:.68rem;padding:6px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -468,14 +489,25 @@ body.reading{overflow:hidden}
       <button class="ib" id="tNext" type="button" dir="ltr" aria-label="ئایەتی داهاتوو">‹</button>
       <button class="ib" id="tClose" type="button" aria-label="داخستنی تەفسیر"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="tb" id="tBody"><p class="tk" id="tText" lang="ckb" dir="rtl"></p><p class="ts" id="tSrcT">پوختەی تەفسیری قورئانی پیرۆز، وەرگێڕانی کوردی · ناوەندی تەفسیر بۆ توێژینەوە قورئانییەکان · QuranEnc.com · وەشانی 1.0.0</p></div>
+    <div class="tb" id="tBody"><button class="btn" id="tPlay" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>گوێگرتن لەم ئایەتە</span></button><p class="tk" id="tText" lang="ckb" dir="rtl"></p><p class="ts" id="tSrcT">پوختەی تەفسیری قورئانی پیرۆز، وەرگێڕانی کوردی · ناوەندی تەفسیر بۆ توێژینەوە قورئانییەکان · QuranEnc.com · وەشانی 1.0.0</p></div>
   </div>
   <div class="rf">
     <button class="ib" id="rPrev" type="button" dir="ltr" aria-label="لاپەڕەی پێشوو">›</button>
     <button id="rMark" type="button"></button>
+    <button class="ib" id="rPlay" type="button" aria-label="گوێگرتن لە خوێندنەوە"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
     <button class="ib" id="rNext" type="button" dir="ltr" aria-label="لاپەڕەی داهاتوو">‹</button>
   </div>
 </div>
+
+<div id="pl" role="group" aria-label="خوێندنەوەی قورئان" dir="rtl" hidden>
+  <button class="pb" id="pPlay" type="button" aria-label="لێدان یان ڕاگرتن"></button>
+  <button class="pb" id="pPrev" type="button" dir="ltr" aria-label="ئایەتی پێشوو">›</button>
+  <button class="pt1" id="pTit" type="button"><span id="pT1"></span><span class="p2" id="pT2"></span></button>
+  <button class="pb" id="pNext" type="button" dir="ltr" aria-label="ئایەتی داهاتوو">‹</button>
+  <button class="pb" id="pRep" type="button" aria-pressed="false" aria-label="دووبارەکردنەوەی ئایەت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+  <button class="pb" id="pClose" type="button" aria-label="داخستنی خوێندنەوە"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div id="rcPick" role="dialog" aria-modal="true" aria-label="قورئانخوێن هەڵبژێرە" hidden><div class="rc" dir="rtl" lang="ckb"><b>قورئانخوێن هەڵبژێرە</b><ul class="clist" id="rcList"></ul><p class="note">دەنگەکان لە MP3Quran.net ـەوە دێن و ئینتەرنێتیان دەوێت.</p></div></div>
 
 <nav class="tabbar" dir="rtl" lang="ckb"><div class="in" role="tablist" aria-label="بەشەکان">
   <button role="tab" id="tab-today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ئەمڕۆ</button>
@@ -498,7 +530,8 @@ en:{"گەرمیان":"Garmiyan","کەرکووک و خانەقین":"Kirkuk & Kha
 /* Quran + khatm texts: [Kurdish, Arabic, English] */
 [["قورئان","القرآن","Quran"],["بەردەوامبوون لە خوێندن","متابعة القراءة","Continue reading"],["سوورەتەکان","السور","Surahs"],["جوزئەکان","الأجزاء","Juz"],["نیشانەکان","العلامات","Bookmarks"],
 ["دەقی قورئان بە ڕەسمی عوسمانی و گێڕانەوەی حەفس، بە پێی لاپەڕەکانی موسحەفی مەدینە (٦٠٤ لاپەڕە). دەق و فۆنت: کۆمەڵگەی شا فەهد بۆ چاپکردنی قورئانی پیرۆز.","نص القرآن بالرسم العثماني برواية حفص، وفق صفحات مصحف المدينة (٦٠٤ صفحات). النص والخط: مجمع الملك فهد لطباعة المصحف الشريف.","Quran text in Uthmani script, narration of Hafs, following the pages of the Madinah mushaf (604 pages). Text and font: King Fahd Glorious Quran Printing Complex."],
-["لە کاتی خوێندندا دەست لە هەر ئایەتێک بدە بۆ بینینی تەفسیرە کوردییەکەی.","أثناء القراءة المس أي آية لعرض تفسيرها بالكردية.","While reading, tap any verse to see its tafsir in Kurdish."],["تەفسیر","تفسير","Tafsir"],["ئایەتی پێشوو","الآية السابقة","Previous verse"],["ئایەتی داهاتوو","الآية التالية","Next verse"],["داخستنی تەفسیر","إغلاق التفسير","Close the tafsir"],["ئایەتی {n}","الآية {n}","Verse {n}"],["تەفسیر ئامادە دەکرێت…","جارٍ تحضير التفسير…","Loading the tafsir…"],["نەتوانرا تەفسیر بکرێتەوە.","تعذر فتح التفسير.","The tafsir could not be opened."],
+["لە کاتی خوێندندا دەست لە هەر ئایەتێک بدە بۆ بینینی تەفسیرە کوردییەکەی.","أثناء القراءة المس أي آية لعرض تفسيرها بالكردية.","While reading, tap any verse to see its tafsir in Kurdish."],["تەفسیر","تفسير","Tafsir"],["ئایەتی پێشوو","الآية السابقة","Previous verse"],["ئایەتی داهاتوو","الآية التالية","Next verse"],["گوێگرتن لەم ئایەتە","استمع إلى هذه الآية","Listen to this verse"],["گوێگرتن لە خوێندنەوە","استمع إلى التلاوة","Listen to the recitation"],["خوێندنەوەی قورئان","تلاوة القرآن","Quran recitation"],["لێدان یان ڕاگرتن","تشغيل أو إيقاف مؤقت","Play or pause"],["دووبارەکردنەوەی ئایەت","تكرار الآية","Repeat the verse"],["داخستنی خوێندنەوە","إغلاق التلاوة","Close the recitation"],["قورئانخوێن هەڵبژێرە","اختر القارئ","Choose a reciter"],["دەنگەکان لە MP3Quran.net ـەوە دێن و ئینتەرنێتیان دەوێت.","التلاوات من MP3Quran.net وتحتاج إلى الإنترنت.","Recitations come from MP3Quran.net and need the internet."],["چاوەڕێ بکە…","انتظر قليلًا…","Loading…"],["بۆ گوێگرتن ئینتەرنێت پێویستە","الاستماع يحتاج إلى الإنترنت","Listening needs the internet"],["لە سەرەتای سوورەتەکەوە","من بداية السورة","From the start of the surah"],
+["داخستنی تەفسیر","إغلاق التفسير","Close the tafsir"],["ئایەتی {n}","الآية {n}","Verse {n}"],["تەفسیر ئامادە دەکرێت…","جارٍ تحضير التفسير…","Loading the tafsir…"],["نەتوانرا تەفسیر بکرێتەوە.","تعذر فتح التفسير.","The tafsir could not be opened."],
 ["پوختەی تەفسیری قورئانی پیرۆز، وەرگێڕانی کوردی · ناوەندی تەفسیر بۆ توێژینەوە قورئانییەکان · QuranEnc.com · وەشانی 1.0.0","المختصر في تفسير القرآن الكريم، الترجمة الكردية · مركز تفسير للدراسات القرآنية · QuranEnc.com · الإصدار 1.0.0","Al-Mukhtasar in Interpreting the Noble Quran, Kurdish translation · Tafsir Center for Quranic Studies · QuranEnc.com · version 1.0.0"],
 ["داخستن","إغلاق","Close"],["نیشانەکردنی لاپەڕە","وضع علامة على الصفحة","Bookmark this page"],["بچووککردنەوەی نووسین","تصغير الخط","Smaller text"],["گەورەکردنی نووسین","تكبير الخط","Larger text"],["لاپەڕەی پێشوو","الصفحة السابقة","Previous page"],["لاپەڕەی داهاتوو","الصفحة التالية","Next page"],
 ["لاپەڕە {p}","صفحة {p}","Page {p}"],["لاپەڕە {a} – {b}","الصفحات {a} – {b}","Pages {a} – {b}"],["جوزئی {j}","الجزء {j}","Juz {j}"],["جوزئی {j} · لاپەڕە {p}","الجزء {j} · صفحة {p}","Juz {j} · Page {p}"],["{n} ئایەت · مەککی","{n} آية · مكية","{n} verses · Meccan"],["{n} ئایەت · مەدەنی","{n} آية · مدنية","{n} verses · Medinan"],
@@ -815,7 +848,7 @@ var rSize=load("pt-q-size",1.6),rLock=null;
 function rDraw(){var p=qPage,a=QD.p[p-1],z=qLastAy(p),h="",s,n,i,ns=[];
   for(i=a;i<=z;i++){s=QD.surahOf(i);n=i-QD.f[s-1]+1;if(ns.indexOf(s)<0)ns.push(s);
     if(n===1)h+='<span class="sh">سُورَةُ '+QD.s[s-1][0]+'</span>'+(s!==1&&s!==9?'<span class="bs">'+QD.v[0]+'</span>':'');
-    h+='<span class="ay'+(i===tA?' sel':'')+'" data-a="'+i+'">'+QD.v[i-1]+'\u00a0<span class="an">'+arN(n)+'</span></span> ';}
+    h+='<span class="ay'+(i===tA?' sel':'')+(i===pAbs()?' play':'')+'" data-a="'+i+'">'+QD.v[i-1]+'\u00a0<span class="an">'+arN(n)+'</span></span> ';}
   el("rText").innerHTML=h;el("rText").className="rt"+(p<3?" short":"");el("rText").style.fontSize=rSize+"rem";el("rBody").scrollTop=0;
   el("rName").textContent=ns.map(function(x){return QD.s[x-1][0];}).join(" · ");el("rInfo").textContent=tr("جوزئی {j} · لاپەڕە {p}",{j:QD.juzOf(a),p:p});
   el("rPrev").disabled=p<=1;el("rNext").disabled=p>=QP;el("rBm").setAttribute("aria-pressed",load("pt-q-marks",[]).indexOf(p)>=0);save("pt-q-last",p);rMarkDraw();}
@@ -840,9 +873,9 @@ function tHide(){tA=0;el("tSheet").hidden=true;document.querySelectorAll("#rText
 el("rText").addEventListener("click",function(e){var x=e.target.closest(".ay");if(!x)return;var a=+x.getAttribute("data-a");if(a===tA)tHide();else tOpen(a);});
 el("rTf").addEventListener("click",function(){if(tA)tHide();else tOpen(QD.p[qPage-1]);});
 el("tClose").addEventListener("click",tHide);el("tPrev").addEventListener("click",function(){tOpen(tA-1);});el("tNext").addEventListener("click",function(){tOpen(tA+1);});
-function rOpen(p){qdLoad().then(function(){var was=!el("reader").hidden;el("reader").hidden=false;document.body.classList.add("reading");rGo(p);
+function rOpen(p){qdLoad().then(function(){var was=!el("reader").hidden;el("reader").hidden=false;document.body.classList.add("reading");rGo(p);pDraw();
   if(!was){try{history.pushState({q:1},"");}catch(e){}try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){if(el("reader").hidden)l.release();else rLock=l;}).catch(function(){});}catch(e){}}});}
-function rHide(){if(el("reader").hidden)return;if(tA){tHide();try{history.pushState({q:1},"");return;}catch(e){}}el("reader").hidden=true;document.body.classList.remove("reading");if(rLock){try{rLock.release();}catch(e){}rLock=null;}kDraw();renderQList();}
+function rHide(){if(el("reader").hidden)return;if(!el("rcPick").hidden){el("rcPick").hidden=true;try{history.pushState({q:1},"");return;}catch(e){}}if(tA){tHide();try{history.pushState({q:1},"");return;}catch(e){}}el("reader").hidden=true;document.body.classList.remove("reading");if(rLock){try{rLock.release();}catch(e){}rLock=null;}kDraw();renderQList();pDraw();}
 window.addEventListener("popstate",rHide);
 el("rClose").addEventListener("click",function(){tHide();if(history.state&&history.state.q)history.back();else rHide();});
 el("rPrev").addEventListener("click",function(){rGo(qPage-1);});el("rNext").addEventListener("click",function(){rGo(qPage+1);});
@@ -875,6 +908,61 @@ el("p-quran").addEventListener("click",function(e){var b=e.target.closest("butto
   else if(f==="save"){var keep=K&&K.done<K.n*QP,N={start:kF.start,days:kF.days,n:kF.n,split:kF.split,rem:kF.rem,done:keep?Math.min(K.done,kF.n*QP):0,log:keep?K.log||{}:{},base:null};
     save("pt-khatm",N);kUndo=null;kView="plan";kDraw();window.scrollTo(0,0);scheduleAdhan();return;}
   kDraw();});
+/* ---- recitation: one mp3 per surah + the start time of each ayah, both streamed from MP3Quran.net ----
+   [timing id, folder, Kurdish, Arabic, English] */
+var REC=[[221,"raad-kurdi/r1","ڕەعد محەمەد کوردی","رعد محمد الكردي","Raad Mohammad al-Kurdi"],[268,"peshawa-kurdi/r1","پێشەوا قادر کوردی","بيشه وا قادر الكردي","Peshawa Qadir al-Kurdi"],[38,"shirzad-taher/r1","شێرزاد عەبدولڕەحمان تاهیر","شيرزاد عبدالرحمن طاهر","Shirzad Abdulrahman Taher"],
+ [123,"mishary-alafasy/r1","مشاری عەفاسی","مشاري العفاسي","Mishary Alafasy"],[53,"abdulbasit-abdulsamad/r3","عەبدولباست عەبدولسەمەد","عبدالباسط عبدالصمد","Abdulbasit Abdulsamad"],[118,"mahmoud-husary/r1","مەحموود خەلیل حوسەری","محمود خليل الحصري","Mahmoud Khalil al-Husary"],
+ [102,"maher-muaiqly/r1","ماهیر موعەیقلی","ماهر المعيقلي","Maher al-Muaiqly"],[54,"abdulrahman-sudais/r1","عەبدولڕەحمان سودەیس","عبدالرحمن السديس","Abdulrahman as-Sudais"],[92,"yasser-dosari/r1","یاسر دۆسەری","ياسر الدوسري","Yasser ad-Dosari"]];
+var au=null,P={s:0,n:0,rec:0,t:null,want:0,tok:0,on:false,rep:false,msg:""};
+var IPLAY='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',IPAUSE='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg>';
+function pRec(){var id=load("pt-q-rec",221);return REC.filter(function(r){return r[0]===id;})[0]||REC[0];}
+function pRecN(r){return r[LANG==="ckb"?2:LANG==="ar"?3:4];}
+function pAbs(){return P.on&&P.s&&P.n?QD.f[P.s-1]+P.n-1:0;}
+function pJson(u){function web(){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();});}
+  if(!NATIVE)return web();return CAPN.nativePromise("CapacitorHttp","request",{url:u,method:"GET",headers:{},connectTimeout:15000,readTimeout:15000}).then(function(r){if(r.status!==200)throw 0;return typeof r.data==="string"?JSON.parse(r.data):r.data;}).catch(web);}
+/* t[n] = start of ayah n in ms; refused unless every ayah is there and in order */
+function pTimes(rec,s){var key="pt-qt-"+rec+"-"+s,hit=load(key,null),N=QD.s[s-1][3];if(hit&&hit.length===N+1)return Promise.resolve(hit);
+  return pJson("https://www.mp3quran.net/api/v3/ayat_timing?surah="+s+"&read="+rec).then(function(d){var t=[0],i;d.forEach(function(x){if(+x.ayah>0)t[+x.ayah]=+x.start_time;});
+    if(t.length!==N+1)throw 0;for(i=1;i<=N;i++)if(!(t[i]>=0)||(i>1&&t[i]<=t[i-1]))throw 0;save(key,t);return t;});}
+function pAudio(){if(au)return au;au=new Audio();au.preload="auto";
+  ["play","playing","pause","waiting"].forEach(function(e){au.addEventListener(e,pDraw);});
+  au.addEventListener("loadedmetadata",pSeek);
+  au.addEventListener("ended",function(){if(!P.on)return;if(P.rep&&P.t&&P.n){au.currentTime=P.t[P.n]/1000;au.play();}else if(P.s<114)pStart(QD.f[P.s]);else pStop();});
+  au.addEventListener("error",function(){if(!P.on||!au.getAttribute("src"))return;P.msg=tr("بۆ گوێگرتن ئینتەرنێت پێویستە");P.s=0;pDraw();});
+  setInterval(pTick,120);
+  if(navigator.mediaSession)try{[["play",function(){au.play();}],["pause",function(){au.pause();}],["previoustrack",function(){pGo(-1);}],["nexttrack",function(){pGo(1);}]].forEach(function(h){navigator.mediaSession.setActionHandler(h[0],h[1]);});}catch(e){}
+  return au;}
+/* called straight from the tap: iPhone only lets sound start inside it, so playing starts muted and jumps when the times arrive */
+function pStart(abs){pAudio();var r=pRec(),s=QD.surahOf(abs),n=abs-QD.f[s-1]+1,tok=++P.tok,same=P.s===s&&P.rec===r[0];P.on=true;P.msg="";P.last=abs;
+  if(!same){P.t=null;P.s=s;P.rec=r[0];au.src="https://cdn.mp3quran.net/audio/"+r[1]+"/"+("00"+s).slice(-3)+".mp3";}
+  P.n=n;P.want=n;au.muted=n>1;var p=au.play();if(p&&p.catch)p.catch(function(){pDraw();});
+  if(P.t)pSeek();else pTimes(r[0],s).then(function(t){if(tok===P.tok){P.t=t;pSeek();}},function(){if(tok!==P.tok)return;P.t=null;P.want=0;P.n=1;au.muted=false;if(n>1&&!P.msg)P.msg=tr("لە سەرەتای سوورەتەکەوە");pMark(true);});
+  pMark(true);}
+function pSeek(){if(!P.want||!P.t||au.readyState<1)return;var n=P.want;P.want=0;try{au.currentTime=n===1?0:P.t[n]/1000;}catch(e){}au.muted=false;pDraw();}
+function pTick(){if(!P.on||P.want||!P.t||au.paused||au.seeking)return;var ms=au.currentTime*1000+40,n=qUp(P.t,ms)-1;if(n<1)n=1;if(n===P.n)return;
+  if(P.rep&&n===P.n+1){au.currentTime=P.t[P.n]/1000;return;}P.n=n;pMark(false);}
+/* follow the voice only while the reader stays on the page being read */
+function pMark(force){var a=pAbs(),was=P.last||a;P.last=a;if(!a)return pDraw();var rd=!el("reader").hidden,pg=QD.pageOf(a);
+  if(rd&&pg!==qPage&&(force||qPage===QD.pageOf(was)))rGo(pg);
+  var e=null;document.querySelectorAll("#rText .ay").forEach(function(x){var on=+x.getAttribute("data-a")===a;x.classList.toggle("play",on);if(on)e=x;});
+  if(rd&&e){var r=e.getBoundingClientRect(),q=el("rBody").getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)el("rBody").scrollTop+=r.top-q.top-14;}
+  pDraw();}
+function pGo(d){if(!P.on)return;var a=pAbs();if(!a)return;if(!P.t){a=QD.f[Math.max(1,Math.min(114,P.s+d))-1];return pStart(a);}a+=d;if(a<1||a>6236)return;pStart(a);}
+function pStop(){P.on=false;P.tok++;P.msg="";P.s=0;P.n=0;P.t=null;P.want=0;if(au){au.pause();au.removeAttribute("src");au.load();}document.querySelectorAll("#rText .ay.play").forEach(function(x){x.classList.remove("play");});pDraw();}
+function pDraw(){var b=el("pl"),rd=!el("reader").hidden;b.hidden=!P.on;document.body.classList.toggle("hasplayer",P.on);el("rPlay").hidden=P.on;if(!P.on)return;
+  if(rd&&b.parentNode!==el("reader"))el("reader").insertBefore(b,el("reader").querySelector(".rf"));else if(!rd&&b.parentNode!==document.body)document.body.insertBefore(b,document.querySelector(".tabbar"));
+  b.classList.toggle("mini",!rd);var pl=au&&!au.paused;el("pPlay").innerHTML=pl?IPAUSE:IPLAY;el("pRep").setAttribute("aria-pressed",P.rep);
+  var s=P.s||QD.surahOf(P.last||1);el("pT1").innerHTML='<span class="qn" lang="ar" style="display:inline">'+QD.s[s-1][0]+'</span>'+(P.t?" · "+tr("ئایەتی {n}",{n:P.n}):"");
+  el("pT2").textContent=P.msg||(pl&&(P.want||au.readyState<3)?tr("چاوەڕێ بکە…"):pRecN(pRec())+" ▾");
+  if(navigator.mediaSession&&window.MediaMetadata)try{var k=s+"-"+P.rec;if(P.mk!==k){P.mk=k;navigator.mediaSession.metadata=new MediaMetadata({title:"سورة "+QD.s[s-1][0],artist:pRecN(pRec()),album:"منارە",artwork:[{src:new URL("icons/icon-512.png",location.href).href,sizes:"512x512",type:"image/png"}]});}}catch(e){}}
+function rcOpen(){var c=pRec()[0];el("rcList").innerHTML=REC.map(function(r){return '<li><button type="button" data-r="'+r[0]+'" aria-pressed="'+(r[0]===c)+'"><span>'+pRecN(r)+'</span><span>'+(r[0]===c?"✓":"")+'</span></button></li>';}).join("");el("rcPick").hidden=false;}
+el("rcPick").addEventListener("click",function(e){var b=e.target.closest("button[data-r]");if(b){save("pt-q-rec",+b.getAttribute("data-r"));el("rcPick").hidden=true;if(P.on)pStart(pAbs()||P.last||QD.p[qPage-1]);}else if(e.target===this)this.hidden=true;});
+el("rPlay").addEventListener("click",function(){var a=tA||QD.p[qPage-1];pStart(a);if(load("pt-q-rec",null)===null){save("pt-q-rec",221);rcOpen();}});
+el("tPlay").addEventListener("click",function(){pStart(tA);});
+el("pPlay").addEventListener("click",function(){if(!P.s)return pStart(P.last||QD.p[qPage-1]||1);if(au.paused)au.play();else au.pause();});
+el("pPrev").addEventListener("click",function(){pGo(-1);});el("pNext").addEventListener("click",function(){pGo(1);});
+el("pRep").addEventListener("click",function(){P.rep=!P.rep;pDraw();});el("pClose").addEventListener("click",pStop);
+el("pTit").addEventListener("click",function(){if(el("reader").hidden)rOpen(QD.pageOf(pAbs()||P.last||1));else rcOpen();});
 /* native daily reminder: its own quiet channel, never the adhan sound */
 function khatmNotes(nowT){var k=kGet();if(!k||!k.rem||!QD||k.done>=k.n*QP)return[];var n=kNow(),t0=dayNum(),o=kNowPlan(k),out=[];
   for(var i=0;i<6;i++){var day=t0+i;if(day<k.start||day>=k.start+k.days||(i===0&&o.ok))continue;
