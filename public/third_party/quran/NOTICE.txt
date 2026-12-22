@@ -1,0 +1,16 @@
+Quran text (public/data/quran.json)
+- Uthmani script, riwayah of Hafs from Asim: the KFGQPC (King Fahd Glorious Quran Printing Complex, Madinah)
+  text files UthmanicHafs v22 and hafsData v18. The two are identical in all 6236 ayahs. No letter was changed.
+  Copies: github.com/nuqayah/qpc-fonts, github.com/thetruetruth/quran-data-kfgqpc
+- Also compared with the KFGQPC-based text of QuranEnc.com: same text, except for spaces in 37:164 and 41:47,
+  the hamza of 2:72 and the code used for the imala dot in 11:41. The KFGQPC form is used in all four.
+- Surah names and transliterations: quran-json 3.1.2 (CC BY 4.0).
+- Page starts: the 604 pages of the printed Madinah mushaf (quran-api, quran-meta, and the QCF page fonts agree).
+  KFGQPC's newest edition moves a few ayahs between neighbouring pages.
+- Font: KFGQPC HAFS Uthmanic Script 2.2, original file, see KFGQPC-font-license.txt.
+
+Kurdish tafsir (public/data/tafsir-ku.json)
+- "Al-Mukhtasar in Interpreting the Noble Quran", Kurdish translation, Tafsir Center for Quranic Studies.
+  Source: QuranEnc.com, kurdish_mokhtasar, version 1.0.0 (20/02/2024), through github.com/spa5k/tafsir_api (QUL).
+- QuranEnc.com terms: do not change, add or delete content; name the publisher and source; give the version;
+  report notes to QuranEnc.com; update to their latest version; no inappropriate advertisements.

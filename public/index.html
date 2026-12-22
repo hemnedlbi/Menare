@@ -226,6 +226,89 @@ button,a,select,input,label{touch-action:manipulation}
 [dir=ltr] .mpop{text-align:left;direction:ltr}
 [dir=ltr] .plist li{padding:10px 12px 10px 10px}
 [dir=ltr] .dbtn{padding:6px 16px 6px 8px}
+/* Quran reader + khatm plan */
+@font-face{font-family:"KFGQPC Hafs";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/UthmanicHafs-v22.ttf) format("truetype")}
+@font-face{font-family:"Sarkar Tafsir";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/SarkarAljazeera-Tafsir.woff2) format("woff2")}
+.qwrap{display:flex;flex-direction:column;gap:16px}
+.qwrap[hidden]{display:none}
+.kcard{background:var(--night);color:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.kcard .kt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kcard b{font-size:1.15rem}
+.kcard small,.kcard .ks{color:#D3DCEA;font-size:.84rem;line-height:1.6}
+.kcard .kbig{font-size:1.7rem;font-weight:700;line-height:1.25;color:#F6CB66;font-variant-numeric:tabular-nums}
+.kcard .kbar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.kcard .kbar span{display:block;height:100%;background:#E3A72F;border-radius:99px}
+.kbtns{display:flex;gap:8px;flex-wrap:wrap}
+.kbtns button{flex:1 1 auto;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
+.kbtns button.pri{background:#E3A72F;border-color:#E3A72F;color:#102A55}
+.kpr{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.kpr button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;padding:6px 14px;cursor:pointer;text-align:start}
+.kpr button.on{color:#BFE8D0}
+.kpr button span:last-child{font-variant-numeric:tabular-nums}
+.quran,.qn{font-family:"KFGQPC Hafs","Amiri",serif}
+.ql li{padding:0}
+.ql li button{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--ink);padding:9px 0;min-height:58px;text-align:start;cursor:pointer}
+.ql .qi{width:38px;height:38px;border-radius:12px;background:var(--chip);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.ql .qn{font-size:1.2rem;line-height:1.9;display:block}
+.ql .cs{display:block}
+.ql .qp{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.kform{display:flex;flex-direction:column;gap:14px;padding:12px 0 14px}
+.kform .kl{font-weight:700;margin:0 0 6px;display:block}
+.kform .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
+.kform .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kform .row .btn{flex:1 1 0;min-width:64px}
+.kform .step{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px}
+.kform .step .btn{width:46px;padding:0;font-size:1.3rem;background:var(--surface)}
+.kform .step b{font-variant-numeric:tabular-nums;text-align:center}
+.kform select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.ksum{background:var(--next-bg);color:var(--next-ink);border-radius:14px;padding:12px 14px;line-height:1.7;font-size:.92rem}
+.btn.wide{width:100%;font-weight:700;min-height:50px}
+.btn.wide.pri{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn.bad{color:var(--bad)}
+.kdays{list-style:none;margin:0;padding:0}
+.kdays li+li{border-top:1px solid var(--line)}
+.kdays button{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);text-align:start;padding:10px 0;cursor:pointer;min-height:60px}
+.kdays .qi{width:38px;height:38px;border-radius:50%;background:var(--chip);color:var(--accent);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.kdays .now .qi{background:var(--saffron);color:#102A55}
+.kdays .ok .qi{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.kdays .cs{font-size:.8rem;color:var(--muted);display:block}
+.kdays .cn{font-weight:700;display:block}
+.kdays .kp{font-variant-numeric:tabular-nums;font-size:.92rem;white-space:nowrap}
+#reader{position:fixed;inset:0;z-index:50;background:var(--surface);display:flex;flex-direction:column}
+#reader .rh{display:flex;align-items:center;gap:2px;padding:max(8px,var(--safe-area-inset-top,env(safe-area-inset-top,0px))) 10px 6px;border-bottom:1px solid var(--line)}
+#reader .rh .ri{flex:1;min-width:0;text-align:center;line-height:1.35}
+#reader .rh .ri b{display:block;font-weight:400;font-size:1.05rem;line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reader .rh .ri span{font-size:.76rem;color:var(--muted)}
+#reader .ib{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:transparent;color:var(--accent);display:grid;place-items:center;cursor:pointer;font-weight:700}
+#reader .ib[aria-pressed="true"]{color:#C98A12}
+#reader .ib[aria-pressed="true"] svg{fill:currentColor}
+#reader .rb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px max(18px,env(safe-area-inset-left,0px)) 26px}
+#reader .rt{max-width:640px;margin:0 auto;font-family:"KFGQPC Hafs","Amiri",serif;line-height:2.15;-webkit-text-stroke:.25px currentColor;text-align:justify;color:var(--ink);overflow-wrap:break-word}
+#reader .rt.short{text-align:center}
+#reader .sh{display:block;text-align:center;border:1px solid var(--saffron);background:var(--next-bg);color:var(--next-ink);border-radius:14px;margin:14px 0 6px;line-height:1.9;font-size:.95em}
+#reader .sh:first-child{margin-top:0}
+#reader .bs{display:block;text-align:center;color:var(--accent)}
+#reader .an{color:var(--accent);white-space:nowrap}
+#reader .ay{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#reader .ay.sel{background:var(--next-bg);border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#tSheet{flex:none;height:46vh;display:flex;flex-direction:column;background:var(--bg);border-top:2px solid var(--saffron)}
+#tSheet[hidden]{display:none}
+#tSheet .th{display:flex;align-items:center;gap:4px;padding:4px 8px;border-bottom:1px solid var(--line)}
+#tSheet .th b{flex:1;text-align:center;font-size:.95rem;line-height:1.4}
+#tSheet .th .ib{font-size:1.4rem}
+#tSheet .tb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px max(18px,env(safe-area-inset-left,0px)) 20px}
+#tSheet .tk{font-family:"Sarkar Tafsir","Sarkar Aljazeera","Amiri",Tahoma,sans-serif;font-size:1.08rem;line-height:1.95;margin:0;max-width:640px;margin-inline:auto}
+#tSheet .ts{color:var(--muted);font-size:.76rem;line-height:1.6;margin:14px auto 0;max-width:640px}
+#reader #rTf{font-size:.86rem;width:auto;padding:0 8px;background:var(--chip)}
+#reader .rf{display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));border-top:1px solid var(--line)}
+#reader .rf .ib{background:var(--chip);font-size:1.5rem;width:52px;height:50px}
+#reader .rf .ib:disabled{opacity:.35}
+#rMark{flex:1;min-height:50px;border:0;border-radius:14px;background:var(--accent);color:var(--surface);font-weight:700;padding:6px 10px;line-height:1.35;cursor:pointer}
+#rMark.done{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+#rMark.alt{background:var(--chip);color:var(--accent)}
+body.reading{overflow:hidden}
+.tabbar button{min-width:0}
+@media (max-width:480px){.tabbar .in{gap:1px}.tabbar button{font-size:.68rem;padding:6px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:360px){.hero .content{padding-inline-end:112px}.hname{font-size:2.5rem}.cd{font-size:1.9rem}}
 </style>
@@ -264,10 +347,26 @@ button,a,select,input,label{touch-action:manipulation}
       <button class="btn" id="adhanTest" type="button">تاقیکردنەوەی بانگ (دوای ١٠ چرکە)</button>
     </div>
     <button class="dcard" id="dShort" type="button"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/></svg></span><span class="dct"><b id="dShortT"></b><span class="s" id="dShortS"></span></span></button>
+    <button class="dcard" id="kShort" type="button" hidden><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span class="dct"><b>خەتمی قورئان</b><span class="s" id="kShortS"></span></span></button>
     <div class="rcard" id="ramadan" hidden aria-live="polite">
       <svg class="rmoon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 1 1 30 6z" fill="currentColor"/><path d="M36 13l1.2 2.8 2.8 1.2-2.8 1.2L36 21l-1.2-2.8L32 17l2.8-1.2z" fill="#FFFFFF"/></svg>
       <div class="rct"><b id="rT"></b><span id="rS"></span></div>
       <div class="rnum"><strong id="rN"></strong><small id="rU"></small></div>
+    </div>
+  </section>
+
+  <section id="p-quran" class="qwrap" hidden>
+    <div id="kBox"></div>
+    <div id="qHome" class="qwrap">
+      <button class="dcard" id="qLast" type="button" hidden><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z"/><path d="M12 6.500v13"/></svg></span><span class="dct"><b>بەردەوامبوون لە خوێندن</b><span class="s" id="qLastS"></span></span></button>
+      <div class="seg" role="group" aria-label="قورئان">
+        <button type="button" data-ql="s" aria-pressed="true">سوورەتەکان</button>
+        <button type="button" data-ql="j" aria-pressed="false">جوزئەکان</button>
+        <button type="button" data-ql="b" aria-pressed="false">نیشانەکان</button>
+      </div>
+      <div class="panel"><ul class="clist ql" id="qList"></ul></div>
+      <p class="note" style="margin:0 4px">دەقی قورئان بە ڕەسمی عوسمانی و گێڕانەوەی حەفس، بە پێی لاپەڕەکانی موسحەفی مەدینە (٦٠٤ لاپەڕە). دەق و فۆنت: کۆمەڵگەی شا فەهد بۆ چاپکردنی قورئانی پیرۆز.</p>
+      <p class="note" style="margin:0 4px">لە کاتی خوێندندا دەست لە هەر ئایەتێک بدە بۆ بینینی تەفسیرە کوردییەکەی.</p>
     </div>
   </section>
 
@@ -352,8 +451,35 @@ button,a,select,input,label{touch-action:manipulation}
   <footer>Design &amp; Development Hemn A.Muhammad</footer>
 </div>
 
+<div id="reader" role="dialog" aria-modal="true" aria-label="قورئان" dir="rtl" hidden>
+  <div class="rh">
+    <button class="ib" id="rClose" type="button" aria-label="داخستن"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="ib" id="rBm" type="button" aria-label="نیشانەکردنی لاپەڕە" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500h12V21l-6-4.500L6 21z"/></svg></button>
+    <div class="ri"><b class="qn" id="rName" lang="ar"></b><span id="rInfo"></span></div>
+    <button class="ib" id="rTf" type="button">تەفسیر</button>
+    <button class="ib" id="rSm" type="button" dir="ltr" aria-label="بچووککردنەوەی نووسین" style="font-size:.95rem">A−</button>
+    <button class="ib" id="rLg" type="button" dir="ltr" aria-label="گەورەکردنی نووسین" style="font-size:1.15rem">A+</button>
+  </div>
+  <div class="rb" id="rBody"><div class="rt" id="rText" lang="ar" dir="rtl"></div></div>
+  <div id="tSheet" hidden>
+    <div class="th">
+      <button class="ib" id="tPrev" type="button" dir="ltr" aria-label="ئایەتی پێشوو">›</button>
+      <b id="tT" aria-live="polite"></b>
+      <button class="ib" id="tNext" type="button" dir="ltr" aria-label="ئایەتی داهاتوو">‹</button>
+      <button class="ib" id="tClose" type="button" aria-label="داخستنی تەفسیر"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="tb" id="tBody"><p class="tk" id="tText" lang="ckb" dir="rtl"></p><p class="ts" id="tSrcT">پوختەی تەفسیری قورئانی پیرۆز، وەرگێڕانی کوردی · ناوەندی تەفسیر بۆ توێژینەوە قورئانییەکان · QuranEnc.com · وەشانی 1.0.0</p></div>
+  </div>
+  <div class="rf">
+    <button class="ib" id="rPrev" type="button" dir="ltr" aria-label="لاپەڕەی پێشوو">›</button>
+    <button id="rMark" type="button"></button>
+    <button class="ib" id="rNext" type="button" dir="ltr" aria-label="لاپەڕەی داهاتوو">‹</button>
+  </div>
+</div>
+
 <nav class="tabbar" dir="rtl" lang="ckb"><div class="in" role="tablist" aria-label="بەشەکان">
   <button role="tab" id="tab-today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ئەمڕۆ</button>
+  <button role="tab" id="tab-quran" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z"/><path d="M12 6.500v13"/></svg>قورئان</button>
   <button role="tab" id="tab-adhkar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 19v3"/></svg>زیکر</button>
   <button role="tab" id="tab-qibla" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>قیبلە</button>
   <button role="tab" id="tab-month" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>مانگ</button>
@@ -369,6 +495,25 @@ var TZ=3;
 var LANG=(function(){try{var v=JSON.parse(localStorage.getItem("pt-lang")||'"ckb"');return (v==="ar"||v==="en")?v:"ckb";}catch(e){return "ckb";}})();
 var I18N={ar:{"گەرمیان":"كرميان","کەرکووک و خانەقین":"كركوك وخانقين","هەولێر":"أربيل","سلێمانی":"السليمانية","هەڵەبجە":"حلبجة","دهۆک":"دهوك","خشتەی تایبەتی خۆی":"جدول خاص بها","خشتەی {c}":"جدول {c}","بانگ":"الأذان","کاتی بانگ":"أوقات الأذان","بۆ ئەوەی بانگ لە خولەکی خۆیدا بێت، لە Settings «Alarms & reminders» چالاک بکە":"ليصل الأذان في دقيقته، فعّل «Alarms & reminders» من الإعدادات","منارە":"منارە","کاتەکانی نوێژی کوردستان":"أوقات الصلاة في كوردستان","شار":"المدينة","نوێژی داهاتوو":"الصلاة القادمة","ماوە بۆ بانگ":"المتبقي للأذان","کاتەکانی ئەمڕۆ":"أوقات اليوم","بانگ لەسەر ئایفۆن":"الأذان على الآيفون","تاقیکردنەوەی بانگ (دوای ١٠ چرکە)":"تجربة الأذان (بعد ١٠ ثوانٍ)","بەیانیان":"الصباح","ئێواران":"المساء","دەستپێکردنەوە":"إعادة البدء","سەرچاوە: حیسنولموسلیم. دوگمەی خوارەوەی هەر زیکرێک دابگرە بۆ ژماردن.":"المصدر: حصن المسلم. اضغط الزر أسفل كل ذكر للعدّ.","شارەکان و سەرچاوەی کاتەکان":"المدن ومصادر الأوقات","هەر شارێک یان خشتەی تایبەتی خۆی هەیە، یان خشتەی شارێکی نزیک بەکاردێنێت. ئەگەر کاتێکی هەڵە بینی، ئاگادارم بکەرەوە.":"لكل مدينة جدولها الخاص أو تستخدم جدول مدينة قريبة. إذا رأيت وقتًا خاطئًا فأخبرنا.","سەرچاوەی کاتەکان: خشتە فەرمییەکانی وەزارەتی ئەوقاف و کاروبارە ئایینییەکانی هەرێمی کوردستان.":"مصدر الأوقات: الجداول الرسمية لوزارة الأوقاف والشؤون الدينية في إقليم كوردستان.","باکوور":"الشمال","قیبلەنما بەکاربخە":"تشغيل البوصلة","شوێنی ئێستام بەکاربهێنە":"استخدم موقعي الحالي","مۆبایلەکە بە ڕاستی لەسەر دەستت دابنێ و لە ئامێری ئاسن و موگناتیس دووری بخەرەوە. کاتێک وێنەی کەعبە هاتە ژێر سێگۆشە زەردەکەی سەرەوە، ڕووت لە قیبلەیە. ئەگەر ئاراستەکە جێگیر نەبوو، مۆبایلەکە چەند جارێک بە شێوەی ژمارە ٨ لە هەوادا بجووڵێنە بۆ ڕێکخستنەوەی قیبلەنماکە.":"ضع الهاتف مستويًا على يدك وأبعده عن المعادن والمغناطيس. عندما تصبح الكعبة تحت المثلث الأصفر في الأعلى فأنت متجه إلى القبلة. إذا لم يستقر الاتجاه، حرّك الهاتف في الهواء على شكل الرقم ٨ عدة مرات لمعايرة البوصلة.","مزگەوتەکانی نزیکت":"المساجد القريبة منك","نزیکترین مزگەوت":"أقرب مسجد","ڕێگا":"الطريق","شوێنی ئێستام بدۆزەوە":"حدّد موقعي","لە Google Maps بگەڕێ":"ابحث في Google Maps","نەخشە و ناوی مزگەوتەکان لە OpenStreetMap ـەوەن. لەوانەیە هەندێک مزگەوت هێشتا تۆمار نەکرابن؛ ئەو کاتە «لە Google Maps بگەڕێ» بەکاربهێنە.":"الخريطة وأسماء المساجد من OpenStreetMap. قد لا تكون بعض المساجد مسجلة بعد؛ في هذه الحالة استخدم «ابحث في Google Maps».","ئەمڕۆ":"اليوم","زیکر":"الأذكار","قیبلە":"القبلة","مانگ":"الشهر","شارەکان":"المدن","مزگەوت":"مسجد","کاتی زیکر":"وقت الذكر","مانگی پێشوو":"الشهر السابق","مانگی داهاتوو":"الشهر التالي","نەخشەی مزگەوتەکان":"خريطة المساجد","بەشەکان":"الأقسام","پ.ن":"ص","د.ن":"م","بانگی نییە":"بلا أذان","تێپەڕی":"مضت","ئاگادارکردنەوەی بانگی {p}":"تنبيه أذان {p}","سبەینێ":"غدًا","ڕێکەوت":"التاريخ","کاتەکان":"الأوقات","ڕۆژی {d}ی ڕەمەزان":"اليوم {d} من رمضان","سبەینێ جەژنی ڕەمەزانە (نزیکەی)":"غدًا عيد الفطر (تقريبًا)","ڕەمەزانت پیرۆز بێت · جەژن نزیکەی {n} ڕۆژی ماوە":"رمضان مبارك · العيد بعد {n} يومًا تقريبًا","ڕۆژ بۆ جەژن":"يوم حتى العيد","سبەینێ ڕەمەزانە":"رمضان يبدأ غدًا","مانگی پیرۆزی ڕەمەزان":"شهر رمضان المبارك","یەکەم ڕۆژ نزیکەی {date} · بە پێی بینینی مانگ":"أول يوم تقريبًا {date} · حسب رؤية الهلال","ڕۆژ ماوە":"يوم متبقٍ","زیکرەکانی بەیانیان":"أذكار الصباح","زیکرەکانی ئێواران":"أذكار المساء","هەمووی خوێندرایەوە":"تمت قراءتها كلها","{a} لە {b} خوێندراوە":"قُرئ {a} من {b}","ئایەتی {n}":"الآية {n}","تایبەت بە بەیانیان":"خاص بالصباح","تایبەت بە ئێواران":"خاص بالمساء","تەواو بوو":"تم","ماوە {n} جار":"متبقٍ {n} مرات","{n} جار":"{n} مرات","یەک جار":"مرة واحدة","{a} لە {b} زیکر":"{a} من {b} ذكر","ئایەتولکورسی":"آية الكرسي","سوورەتی ئیخلاس":"سورة الإخلاص","سوورەتی فەلەق":"سورة الفلق","سوورەتی ناس":"سورة الناس","سەیدولئیستیغفار":"سيد الاستغفار","شوێنی ئێستات":"موقعك الحالي","قیبلە {d}° لە باکوورەوە، بە ئاراستەی کاتژمێر":"القبلة {d}° من الشمال باتجاه عقارب الساعة","چاوەڕێی هەستەوەری قیبلەنما...":"بانتظار حساس البوصلة...","ڕووت لە قیبلەیە ✓":"أنت متجه إلى القبلة ✓","بسووڕێوە بەرەو ڕاست {d}°":"استدر إلى اليمين {d}°","بسووڕێوە بەرەو چەپ {d}°":"استدر إلى اليسار {d}°","ئەم ئامێرە هەستەوەری قیبلەنمای نییە. ئاراستەکە بە پێی پلەکانی سەرەوە دیاری بکە.":"لا يحتوي هذا الجهاز على حساس بوصلة. حدّد الاتجاه حسب الدرجات أعلاه.","ڕێگەت نەدا بە هەستەوەری جووڵە. لە ڕێکخستنەکانی Safari ڕێگەی پێ بدە.":"لم تسمح بحساس الحركة. اسمح به من إعدادات Safari.","نەتوانرا هەستەوەری جووڵە بکرێتەوە.":"تعذّر تشغيل حساس الحركة.","ئەم وێبگەڕە قیبلەنما پشتگیری ناکات.":"هذا المتصفح لا يدعم البوصلة.","شوێن بەردەست نییە.":"الموقع غير متاح.","دۆزینەوەی شوێن...":"جارٍ تحديد الموقع...","شوێنەکەت نەدۆزرایەوە، شاری هەڵبژێردراو بەکاردێت.":"تعذّر تحديد موقعك، ستُستخدم المدينة المختارة.","{n} م":"{n} م","{n} کم":"{n} كم","دۆزینەوەی شوێنەکەت...":"جارٍ تحديد موقعك...","گەڕان بۆ مزگەوتەکان...":"جارٍ البحث عن المساجد...","شوێنەکەت نەدۆزرایەوە؛ ":"تعذّر تحديد موقعك؛ ","ناوەندی {c} بەکارهات. بۆ وردی «شوێنی ئێستام بدۆزەوە» دابگرە.":"استُخدم مركز {c}. للدقة اضغط «حدّد موقعي».","مزگەوتەکان بار نەبوون (ئینتەرنێت؟). دووبارە هەوڵ بدەرەوە یان «لە Google Maps بگەڕێ» بەکاربهێنە.":"تعذّر تحميل المساجد (الإنترنت؟). حاول مرة أخرى أو استخدم «ابحث في Google Maps».","شوێنی تۆ":"موقعك","ڕێگا لە Google Maps":"الطريق في Google Maps","ڕێگا لە Apple Maps":"الطريق في Apple Maps","لە Apple Maps بگەڕێ":"ابحث في Apple Maps","{d} لە تۆوە":"{d} منك","{d} لە ناوەندی شار":"{d} من مركز المدينة","هیچ مزگەوتێک لەم نزیکانە تۆمار نەکراوە. «لە Google Maps بگەڕێ» بەکاربهێنە.":"لا توجد مساجد مسجلة قريبة. استخدم «ابحث في Google Maps».","ڕێگە بە Notifications نەدراوە — لە Settings چالاکی بکە":"الإشعارات غير مسموح بها — فعّلها من الإعدادات","🕌 کاتی بانگی {p}":"🕌 حان وقت أذان {p}","ئەپەکە بکەرەوە بۆ ئەوەی کاتەکانی بانگ نوێ بکرێنەوە":"افتح التطبيق لتحديث أوقات الأذان","هیچ بانگێک هەڵنەبژێردراوە":"لم يتم اختيار أي أذان","✓ {n} بانگ ڕێکخراوە · {c}":"✓ تمت جدولة {n} أذان · {c}","هەڵە: ":"خطأ: ","🕌 تاقیکردنەوەی بانگ":"🕌 تجربة الأذان","{c} · ئەمە تەنها تاقیکردنەوەیە":"{c} · هذه مجرد تجربة","ئێستا مۆبایلەکە قفڵ بکە، دوای ١٠ چرکە بانگ دێت":"اقفل الهاتف الآن، سيُرفع الأذان بعد ١٠ ثوانٍ"},
 en:{"گەرمیان":"Garmiyan","کەرکووک و خانەقین":"Kirkuk & Khanaqin","هەولێر":"Erbil","سلێمانی":"Sulaymaniyah","هەڵەبجە":"Halabja","دهۆک":"Duhok","خشتەی تایبەتی خۆی":"Own table","خشتەی {c}":"{c} table","بانگ":"Adhan","کاتی بانگ":"Adhan times","بۆ ئەوەی بانگ لە خولەکی خۆیدا بێت، لە Settings «Alarms & reminders» چالاک بکە":"For the adhan to ring on the minute, turn on «Alarms & reminders» in Settings","منارە":"منارە","کاتەکانی نوێژی کوردستان":"Kurdistan Prayer Times","شار":"City","نوێژی داهاتوو":"Next prayer","ماوە بۆ بانگ":"Time until adhan","کاتەکانی ئەمڕۆ":"Today's times","بانگ لەسەر ئایفۆن":"Adhan on iPhone","تاقیکردنەوەی بانگ (دوای ١٠ چرکە)":"Test adhan (in 10 seconds)","بەیانیان":"Morning","ئێواران":"Evening","دەستپێکردنەوە":"Restart","سەرچاوە: حیسنولموسلیم. دوگمەی خوارەوەی هەر زیکرێک دابگرە بۆ ژماردن.":"Source: Hisn al-Muslim. Tap the button under each dhikr to count.","شارەکان و سەرچاوەی کاتەکان":"Cities and time sources","هەر شارێک یان خشتەی تایبەتی خۆی هەیە، یان خشتەی شارێکی نزیک بەکاردێنێت. ئەگەر کاتێکی هەڵە بینی، ئاگادارم بکەرەوە.":"Each city either has its own table or uses a nearby city's table. If you see a wrong time, please let us know.","سەرچاوەی کاتەکان: خشتە فەرمییەکانی وەزارەتی ئەوقاف و کاروبارە ئایینییەکانی هەرێمی کوردستان.":"Source: official timetables of the Kurdistan Region Ministry of Endowments and Religious Affairs.","باکوور":"N","قیبلەنما بەکاربخە":"Start compass","شوێنی ئێستام بەکاربهێنە":"Use my location","مۆبایلەکە بە ڕاستی لەسەر دەستت دابنێ و لە ئامێری ئاسن و موگناتیس دووری بخەرەوە. کاتێک وێنەی کەعبە هاتە ژێر سێگۆشە زەردەکەی سەرەوە، ڕووت لە قیبلەیە. ئەگەر ئاراستەکە جێگیر نەبوو، مۆبایلەکە چەند جارێک بە شێوەی ژمارە ٨ لە هەوادا بجووڵێنە بۆ ڕێکخستنەوەی قیبلەنماکە.":"Hold the phone flat in your hand, away from metal and magnets. When the Kaaba is under the yellow triangle at the top, you are facing the Qibla. If the direction keeps moving, wave the phone in a figure 8 a few times to calibrate the compass.","مزگەوتەکانی نزیکت":"Mosques near you","نزیکترین مزگەوت":"Nearest mosque","ڕێگا":"Directions","شوێنی ئێستام بدۆزەوە":"Find my location","لە Google Maps بگەڕێ":"Search in Google Maps","نەخشە و ناوی مزگەوتەکان لە OpenStreetMap ـەوەن. لەوانەیە هەندێک مزگەوت هێشتا تۆمار نەکرابن؛ ئەو کاتە «لە Google Maps بگەڕێ» بەکاربهێنە.":"The map and mosque names come from OpenStreetMap. Some mosques may not be listed yet; if so, use “Search in Google Maps”.","ئەمڕۆ":"Today","زیکر":"Adhkar","قیبلە":"Qibla","مانگ":"Month","شارەکان":"Cities","مزگەوت":"Mosque","کاتی زیکر":"Dhikr time","مانگی پێشوو":"Previous month","مانگی داهاتوو":"Next month","نەخشەی مزگەوتەکان":"Mosque map","بەشەکان":"Sections","پ.ن":"AM","د.ن":"PM","بانگی نییە":"No adhan","تێپەڕی":"Passed","ئاگادارکردنەوەی بانگی {p}":"{p} adhan alert","سبەینێ":"Tomorrow","ڕێکەوت":"Date","کاتەکان":"Times","ڕۆژی {d}ی ڕەمەزان":"Ramadan, day {d}","سبەینێ جەژنی ڕەمەزانە (نزیکەی)":"Eid al-Fitr is tomorrow (approx.)","ڕەمەزانت پیرۆز بێت · جەژن نزیکەی {n} ڕۆژی ماوە":"Ramadan Mubarak · Eid in about {n} days","ڕۆژ بۆ جەژن":"days to Eid","سبەینێ ڕەمەزانە":"Ramadan starts tomorrow","مانگی پیرۆزی ڕەمەزان":"The holy month of Ramadan","یەکەم ڕۆژ نزیکەی {date} · بە پێی بینینی مانگ":"First day about {date} · depends on moon sighting","ڕۆژ ماوە":"days left","زیکرەکانی بەیانیان":"Morning adhkar","زیکرەکانی ئێواران":"Evening adhkar","هەمووی خوێندرایەوە":"All read","{a} لە {b} خوێندراوە":"{a} of {b} read","ئایەتی {n}":"Verse {n}","تایبەت بە بەیانیان":"Morning only","تایبەت بە ئێواران":"Evening only","تەواو بوو":"Done","ماوە {n} جار":"{n} left","{n} جار":"{n} times","یەک جار":"Once","{a} لە {b} زیکر":"{a} of {b} adhkar","ئایەتولکورسی":"Ayat al-Kursi","سوورەتی ئیخلاس":"Surah Al-Ikhlas","سوورەتی فەلەق":"Surah Al-Falaq","سوورەتی ناس":"Surah An-Nas","سەیدولئیستیغفار":"Sayyid al-Istighfar","شوێنی ئێستات":"Your location","قیبلە {d}° لە باکوورەوە، بە ئاراستەی کاتژمێر":"Qibla is {d}° from north, clockwise","چاوەڕێی هەستەوەری قیبلەنما...":"Waiting for the compass sensor...","ڕووت لە قیبلەیە ✓":"You are facing the Qibla ✓","بسووڕێوە بەرەو ڕاست {d}°":"Turn right {d}°","بسووڕێوە بەرەو چەپ {d}°":"Turn left {d}°","ئەم ئامێرە هەستەوەری قیبلەنمای نییە. ئاراستەکە بە پێی پلەکانی سەرەوە دیاری بکە.":"This device has no compass sensor. Use the degrees above to find the direction.","ڕێگەت نەدا بە هەستەوەری جووڵە. لە ڕێکخستنەکانی Safari ڕێگەی پێ بدە.":"Motion sensor access was denied. Allow it in Safari settings.","نەتوانرا هەستەوەری جووڵە بکرێتەوە.":"Couldn't start the motion sensor.","ئەم وێبگەڕە قیبلەنما پشتگیری ناکات.":"This browser doesn't support the compass.","شوێن بەردەست نییە.":"Location isn't available.","دۆزینەوەی شوێن...":"Finding location...","شوێنەکەت نەدۆزرایەوە، شاری هەڵبژێردراو بەکاردێت.":"Couldn't find your location; using the selected city.","{n} م":"{n} m","{n} کم":"{n} km","دۆزینەوەی شوێنەکەت...":"Finding your location...","گەڕان بۆ مزگەوتەکان...":"Searching for mosques...","شوێنەکەت نەدۆزرایەوە؛ ":"Couldn't find your location; ","ناوەندی {c} بەکارهات. بۆ وردی «شوێنی ئێستام بدۆزەوە» دابگرە.":"Using the centre of {c}. For accuracy, tap “Find my location”.","مزگەوتەکان بار نەبوون (ئینتەرنێت؟). دووبارە هەوڵ بدەرەوە یان «لە Google Maps بگەڕێ» بەکاربهێنە.":"Couldn't load mosques (no internet?). Try again or use “Search in Google Maps”.","شوێنی تۆ":"You are here","ڕێگا لە Google Maps":"Directions in Google Maps","ڕێگا لە Apple Maps":"Directions in Apple Maps","لە Apple Maps بگەڕێ":"Search in Apple Maps","{d} لە تۆوە":"{d} from you","{d} لە ناوەندی شار":"{d} from the city centre","هیچ مزگەوتێک لەم نزیکانە تۆمار نەکراوە. «لە Google Maps بگەڕێ» بەکاربهێنە.":"No mosques are listed nearby. Use “Search in Google Maps”.","ڕێگە بە Notifications نەدراوە — لە Settings چالاکی بکە":"Notifications are off — turn them on in Settings","🕌 کاتی بانگی {p}":"🕌 Time for {p}","ئەپەکە بکەرەوە بۆ ئەوەی کاتەکانی بانگ نوێ بکرێنەوە":"Open the app to refresh the adhan times","هیچ بانگێک هەڵنەبژێردراوە":"No adhan selected","✓ {n} بانگ ڕێکخراوە · {c}":"✓ {n} adhans scheduled · {c}","هەڵە: ":"Error: ","🕌 تاقیکردنەوەی بانگ":"🕌 Adhan test","{c} · ئەمە تەنها تاقیکردنەوەیە":"{c} · This is only a test","ئێستا مۆبایلەکە قفڵ بکە، دوای ١٠ چرکە بانگ دێت":"Lock your phone now; the adhan will play in 10 seconds"}};
+/* Quran + khatm texts: [Kurdish, Arabic, English] */
+[["قورئان","القرآن","Quran"],["بەردەوامبوون لە خوێندن","متابعة القراءة","Continue reading"],["سوورەتەکان","السور","Surahs"],["جوزئەکان","الأجزاء","Juz"],["نیشانەکان","العلامات","Bookmarks"],
+["دەقی قورئان بە ڕەسمی عوسمانی و گێڕانەوەی حەفس، بە پێی لاپەڕەکانی موسحەفی مەدینە (٦٠٤ لاپەڕە). دەق و فۆنت: کۆمەڵگەی شا فەهد بۆ چاپکردنی قورئانی پیرۆز.","نص القرآن بالرسم العثماني برواية حفص، وفق صفحات مصحف المدينة (٦٠٤ صفحات). النص والخط: مجمع الملك فهد لطباعة المصحف الشريف.","Quran text in Uthmani script, narration of Hafs, following the pages of the Madinah mushaf (604 pages). Text and font: King Fahd Glorious Quran Printing Complex."],
+["لە کاتی خوێندندا دەست لە هەر ئایەتێک بدە بۆ بینینی تەفسیرە کوردییەکەی.","أثناء القراءة المس أي آية لعرض تفسيرها بالكردية.","While reading, tap any verse to see its tafsir in Kurdish."],["تەفسیر","تفسير","Tafsir"],["ئایەتی پێشوو","الآية السابقة","Previous verse"],["ئایەتی داهاتوو","الآية التالية","Next verse"],["داخستنی تەفسیر","إغلاق التفسير","Close the tafsir"],["ئایەتی {n}","الآية {n}","Verse {n}"],["تەفسیر ئامادە دەکرێت…","جارٍ تحضير التفسير…","Loading the tafsir…"],["نەتوانرا تەفسیر بکرێتەوە.","تعذر فتح التفسير.","The tafsir could not be opened."],
+["پوختەی تەفسیری قورئانی پیرۆز، وەرگێڕانی کوردی · ناوەندی تەفسیر بۆ توێژینەوە قورئانییەکان · QuranEnc.com · وەشانی 1.0.0","المختصر في تفسير القرآن الكريم، الترجمة الكردية · مركز تفسير للدراسات القرآنية · QuranEnc.com · الإصدار 1.0.0","Al-Mukhtasar in Interpreting the Noble Quran, Kurdish translation · Tafsir Center for Quranic Studies · QuranEnc.com · version 1.0.0"],
+["داخستن","إغلاق","Close"],["نیشانەکردنی لاپەڕە","وضع علامة على الصفحة","Bookmark this page"],["بچووککردنەوەی نووسین","تصغير الخط","Smaller text"],["گەورەکردنی نووسین","تكبير الخط","Larger text"],["لاپەڕەی پێشوو","الصفحة السابقة","Previous page"],["لاپەڕەی داهاتوو","الصفحة التالية","Next page"],
+["لاپەڕە {p}","صفحة {p}","Page {p}"],["لاپەڕە {a} – {b}","الصفحات {a} – {b}","Pages {a} – {b}"],["جوزئی {j}","الجزء {j}","Juz {j}"],["جوزئی {j} · لاپەڕە {p}","الجزء {j} · صفحة {p}","Juz {j} · Page {p}"],["{n} ئایەت · مەککی","{n} آية · مكية","{n} verses · Meccan"],["{n} ئایەت · مەدەنی","{n} آية · مدنية","{n} verses · Medinan"],
+["هێشتا هیچ لاپەڕەیەکت نیشانە نەکردووە.","لم تضع علامة على أي صفحة بعد.","You have no bookmarks yet."],["قورئان ئامادە دەکرێت…","جارٍ تحضير القرآن…","Loading the Quran…"],["نەتوانرا قورئان بکرێتەوە. دووبارە هەوڵ بدەرەوە.","تعذر فتح القرآن. حاول مرة أخرى.","The Quran could not be opened. Try again."],
+["خەتمی قورئان","ختم القرآن","Quran khatm"],["خەتمی قورئان لە ڕەمەزاندا","ختم القرآن في رمضان","Finish the Quran in Ramadan"],["خشتەیەک دابنێ، ئەپەکە هەموو ڕۆژێک پێت دەڵێت لە کوێوە تا کوێ بخوێنیت.","ضع جدولًا، ويخبرك التطبيق كل يوم من أين إلى أين تقرأ.","Make a plan and the app shows you what to read each day."],
+["خشتە دابنێ","ضع الجدول","Make a plan"],["بەشی ئەمڕۆ","ورد اليوم","Today's portion"],["ڕۆژی {a} لە {b}","اليوم {a} من {b}","Day {a} of {b}"],["{a} لە {b} لاپەڕە · {p}٪","{a} من {b} صفحة · {p}٪","{a} of {b} pages · {p}%"],["دەستپێکردنی خوێندن","ابدأ القراءة","Start reading"],["تەواوم کرد","أتممته","I finished it"],["گەڕاندنەوە","تراجع","Undo"],["خشتەی تەواو","الجدول الكامل","Full plan"],
+["بەشی ئەمڕۆت تەواو کرد","أتممت ورد اليوم","Today's portion is done"],["بەشی سبەینێ: {r}","ورد الغد: {r}","Tomorrow: {r}"],["{n} ڕۆژ ماوە بۆ دەستپێکردن","بقي {n} يومًا على البداية","{n} days until it starts"],["خەتمەکەت تەواو بوو، پیرۆز بێت!","أتممت الختمة، تقبّل الله منك!","You finished the khatm. May it be accepted!"],["کاتی خشتەکە تەواو بووە، {n} لاپەڕەت ماوە.","انتهت مدة الجدول وبقي لك {n} صفحة.","The plan's time is over. {n} pages are left."],
+["بەشەکان دووبارە دابەش کرانەوە بۆ ئەوەی لە کاتی خۆیدا تەواوی بکەیت.","أُعيد توزيع الأوراد لتختم في الموعد.","Your portions were spread again so you still finish on time."],
+["دەستپێک","البداية","Start"],["یەکەمی ڕەمەزان","أول رمضان","1 Ramadan"],["ئەمڕۆ","اليوم","Today"],["ڕۆژی دەستپێک","يوم البداية","Start day"],["ڕۆژێک پێشتر","قبل يوم","One day earlier"],["ڕۆژێک دواتر","بعد يوم","One day later"],["ئەگەر بینینی مانگ جیاواز بوو، ڕۆژەکە لێرە بگۆڕە.","إذا اختلفت رؤية الهلال فغيّر اليوم من هنا.","If the moon sighting differs, change the day here."],
+["ماوە بە ڕۆژ","المدة بالأيام","Length in days"],["ڕۆژێک کەمتر","يوم أقل","One day less"],["ڕۆژێک زیاتر","يوم أكثر","One day more"],["{n} ڕۆژ","{n} يومًا","{n} days"],["ژمارەی خەتم","عدد الختمات","Number of khatms"],["خوێندنی هەر ڕۆژێک","قراءة كل يوم","Each day's reading"],["بە یەکجار","دفعة واحدة","In one sitting"],["دوای ٥ نوێژەکە","بعد الصلوات الخمس","After the 5 prayers"],
+["بیرخستنەوە","التذكير","Reminder"],["بێ بیرخستنەوە","بدون تذكير","No reminder"],["دوای نوێژی {p}","بعد صلاة {p}","After {p}"],["ڕۆژی نزیکەی {n} لاپەڕە · تەواو دەبێت لە {d}","نحو {n} صفحة يوميًا · ينتهي في {d}","About {n} pages a day · ends on {d}"],["دوای هەر نوێژێک نزیکەی {n} لاپەڕە","نحو {n} صفحات بعد كل صلاة","About {n} pages after each prayer"],["ڕەمەزان لەوانەیە ٢٩ ڕۆژ بێت، بۆیە ٢٩ ڕۆژ دڵنیاترە.","قد يكون رمضان ٢٩ يومًا، لذا ٢٩ أضمن.","Ramadan may last 29 days, so 29 is the safer choice."],
+["خشتەکە پاشەکەوت بکە","احفظ الجدول","Save the plan"],["گەڕانەوە","رجوع","Back"],["دەستکاری خشتەکە","تعديل الجدول","Edit the plan"],["سڕینەوەی خشتەکە","حذف الجدول","Delete the plan"],["دڵنیایت؟ دووبارە دابگرە بۆ سڕینەوە","هل أنت متأكد؟ اضغط مرة أخرى للحذف","Sure? Tap again to delete"],
+["تا ئێرە خوێندم","قرأت إلى هنا","I've read up to here"],["خوێندراوە","مقروءة","Read"],["بگەڕێوە بۆ خەتم · لاپەڕە {p}","ارجع إلى الختمة · صفحة {p}","Back to khatm · page {p}"],["بەشی ئەمڕۆ تەواو بوو","اكتمل ورد اليوم","Today's portion done"],["نەخوێنراوەتەوە","لم يُقرأ","Not read"],["خوێندراوە تا لاپەڕە {p}","قُرئ حتى صفحة {p}","Read up to page {p}"],
+["📖 بەشی ئەمڕۆی قورئان","📖 ورد اليوم من القرآن","📖 Today's Quran portion"],["کاتی خوێندنی بەشی ئەمڕۆتە بۆ خەتم.","حان وقت ورد اليوم للختمة.","Time for today's khatm reading."]
+].forEach(function(r){I18N.ar[r[0]]=r[1];I18N.en[r[0]]=r[2];});
 var CN={"سۆران":["سوران","Soran"],"ڕەواندز":["راوندوز","Rawanduz"],"چۆمان":["جومان","Choman"],"سیدەکان":["سيدكان","Sidakan"],"مێرگەسۆر":["ميركسور","Mergasur"],"شەقڵاوە":["شقلاوة","Shaqlawa"],"هەولێر":["أربيل","Erbil"],"خەبات":["خبات","Khabat"],"کۆیە":["كويه","Koya"],"تەقتەق":["طقطق","Taqtaq"],"سلێمانی":["السليمانية","Sulaymaniyah"],"ڕانیە":["رانية","Ranya"],"قەڵادزێ":["قلعة دزه","Qaladze"],"دووکان":["دوكان","Dukan"],"چەمچەماڵ":["جمجمال","Chamchamal"],"قەرەهەنجیر":["قرهنجير","Qara Hanjir"],"پێنجوێن":["بنجوين","Penjwen"],"سەید سادق":["سيد صادق","Sayid Sadiq"],"دەربەندیخان":["دربندخان","Darbandikhan"],"هەڵەبجە":["حلبجة","Halabja"],"کەلار":["كلار","Kalar"],"کفری":["كفري","Kifri"],"دهۆک":["دهوك","Duhok"],"سێمێل":["سميل","Semel"],"زاخۆ":["زاخو","Zakho"],"ئامێدی":["العمادية","Amedi"],"ئاکرێ":["عقرة","Akre"],"شێخان":["الشيخان","Shekhan"],"کەرکووک":["كركوك","Kirkuk"],"توزخورماتوو":["طوزخورماتو","Tuz Khurmatu"],"جەلەولا":["جلولاء","Jalawla"],"خانەقین":["خانقين","Khanaqin"],"گەڵاڵە":["گلالة", "Galala"],"بارزان":["بارزان", "Barzan"],"خەلیفان":["خليفان", "Khalifan"],"حەریر":["حرير", "Harir"],"پیرمام":["بيرمام", "Pirmam"],"هیران":["هيران", "Hiran"],"کەسنەزان":["كسنزان", "Kasnazan"],"قوشتەپە":["قوشتبة", "Qushtapa"],"مەخموور":["مخمور", "Makhmur"],"عەربەت":["عربت", "Arbat"],"تاسڵوجە":["تاسلوجة", "Tasluja"],"بازیان":["بازيان", "Bazian"],"ماوەت":["ماوت", "Mawat"],"حاجیاوا":["حاجي آوا", "Hajiawa"],"چوارقوڕنە":["جوارقورنة", "Chwarqurna"],"سەرکەپکان":["سركبكان", "Sarkapkan"],"خەلەکان":["خلكان", "Khalakan"],"ژاراوە":["زاراوة", "Zharawa"],"سەنگەسەر":["سنكسر", "Sangasar"],"پیرەمەگروون":["بيرمكرون", "Piramagrun"],"تەکیە":["تكية", "Takiya"],"ئاغجەلەر":["آغجلر", "Aghjalar"],"شۆڕش":["شورش", "Shorsh"],"سەنگاو":["سنكاو", "Sangaw"],"گۆخلان":["كوخلان", "Gokhlan"],"چوارتا":["جوارتا", "Chwarta"],"بەرزنجە":["برزنجة", "Barzinja"],"قەرەداغ":["قرداغ", "Qaradagh"],"هەڵەبجەی تازە":["حلبجة الجديدة", "Halabja Taza"],"خورماڵ":["خورمال", "Khurmal"],"سیروان":["سيروان", "Sirwan"],"بیارە":["بيارة", "Byara"],"تەوێڵە":["طويلة", "Tawella"],"زاوێتە":["زاويتة", "Zawita"],"شاریا":["شاريا", "Sharya"],"سولاڤ":["سولاف", "Sulav"],"سەرسنگ":["سرسنك", "Sersink"],"شیلادزێ":["شيلادزي", "Sheladiz"],"بەردەڕەش":["بردرش", "Bardarash"],"ئەترووش":["أتروش", "Atrush"],"قەسرۆک":["قصروك", "Qasrok"],"تازەخورماتوو":["تازة خورماتو", "Taza Khurmatu"]};
 var L10={"ar":{"NAMES":{"fajr":"الفجر","sunrise":"الشروق","dhuhr":"الظهر","asr":"العصر","maghrib":"المغرب","isha":"العشاء"},"MONTHS":["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"],"HMONTHS":["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"],"WDAYS":["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],"TITLE":"منارە - أوقات الصلاة في كوردستان"},"en":{"NAMES":{"fajr":"Fajr","sunrise":"Sunrise","dhuhr":"Dhuhr","asr":"Asr","maghrib":"Maghrib","isha":"Isha"},"MONTHS":["January","February","March","April","May","June","July","August","September","October","November","December"],"HMONTHS":["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qa'dah","Dhu al-Hijjah"],"WDAYS":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"TITLE":"منارە - Kurdistan Prayer Times"}};
 function tr(s,v){var o=s;if(LANG!=="ckb"){var x=I18N[LANG][s];if(x!=null)o=x;}if(v)o=o.replace(/\{(\w+)\}/g,function(m,k){return v[k]!=null?v[k]:m;});return o;}
@@ -479,11 +624,11 @@ sel.value=cityIdx;
 sel.addEventListener("change",function(){cityIdx=+sel.value;save("pt-city-name",CITIES[cityIdx][0]);renderAll();if(typeof mFromGps!=="undefined"&&mAsked&&!mFromGps){mPos=null;if(view==="mosque")mLoad(false);}});
 
 var ADHKAR=[["ئایەتولکورسی", {"pre": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "ref": "البقرة", "ayat": [[255, "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ"]]}, "", 1, ""], ["سوورەتی ئیخلاس", {"bas": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "ref": "الإخلاص", "ayat": [[1, "قُلْ هُوَ اللَّهُ أَحَدٌ"], [2, "اللَّهُ الصَّمَدُ"], [3, "لَمْ يَلِدْ وَلَمْ يُولَدْ"], [4, "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"]]}, "", 3, ""], ["سوورەتی فەلەق", {"bas": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "ref": "الفلق", "ayat": [[1, "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ"], [2, "مِنْ شَرِّ مَا خَلَقَ"], [3, "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ"], [4, "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ"], [5, "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ"]]}, "", 3, ""], ["سوورەتی ناس", {"bas": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "ref": "الناس", "ayat": [[1, "قُلْ أَعُوذُ بِرَبِّ النَّاسِ"], [2, "مَلِكِ النَّاسِ"], [3, "إِلَٰهِ النَّاسِ"], [4, "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ"], [5, "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ"], [6, "مِنَ الْجِنَّةِ وَالنَّاسِ"]]}, "", 3, ""], ["", "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", 1, ""], ["", "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.", "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.", 1, ""], ["", "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَٰذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.", "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَٰذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا.", 1, ""], ["", "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.", 4, ""], ["", "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.", 1, ""], ["سەیدولئیستیغفار", "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", "", 1, ""], ["", "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ.", "", 3, ""], ["", "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", "", 1, ""], ["", "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا، أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.", "", 1, ""], ["", "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ.", "", 3, ""], ["", "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.", "", 3, ""], ["", "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", "", 1, ""], ["", "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ.", 1, ""], ["", "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", "", 7, ""], ["", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", "", 3, "e"], ["", "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.", "", 3, "m"], ["", "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.", "", 1, "m"], ["", "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", "", 10, ""], ["", "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.", "", 10, ""], ["", "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", "", 100, ""]];
-var VIEWS=["today","adhkar","qibla","month","cities","mosque"];
+var VIEWS=["today","quran","adhkar","qibla","month","cities","mosque"];
 var view=load("pt-tab","today");if(VIEWS.indexOf(view)<0)view="today";
 VIEWS.forEach(function(v){el("tab-"+v).addEventListener("click",function(){setTab(v)});});
 function setTab(v){view=v;save("pt-tab",v);VIEWS.forEach(function(x){el("tab-"+x).setAttribute("aria-selected",x===v);el("p-"+x).hidden=x!==v;});
-  el("p-today").style.display=v==="today"?"flex":"none";if(v==="adhkar")renderAdhkar();if(v==="qibla")qShow();else qStop();if(v==="mosque")mShow();}
+  el("p-today").style.display=v==="today"?"flex":"none";if(v==="adhkar")renderAdhkar();if(v==="quran"){kView="";showQuran();}if(v==="qibla")qShow();else qStop();if(v==="mosque")mShow();}
 
 var now=kNow(),mY=now.y,mM=now.m;
 el("mPrev").addEventListener("click",function(){mM--;if(mM<1){mM=12;mY--}renderMonth();});
@@ -513,7 +658,7 @@ function tick(){var n=kNow(),t=times(n.y,n.m,n.d,CITIES[cityIdx]),nk=nextKey(n,t
   el("nextTime").innerHTML=fmt(nk.at)+(nk.tomorrow?"<small>"+tr("سبەینێ")+"</small>":"");
   el("nextCd").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(sc<10?"0":"")+sc;
   var tot=(nk.at-nk.prev)*60,done=s-nk.prev*60,p=tot>0?Math.max(0,Math.min(1,done/tot)):0;el("nextBar").style.width=(p*100).toFixed(1)+"%";
-  var key=cityIdx+nk.key+nk.tomorrow+n.d;if(key!==lastKey){lastKey=key;renderToday();renderShort();}}
+  var key=cityIdx+nk.key+nk.tomorrow+n.d;if(key!==lastKey){lastKey=key;renderToday();renderShort();renderKShort();if(view==="quran"&&!kView)renderKhatm();}}
 function renderMonth(){var c=CITIES[cityIdx],n=kNow(),days=daysIn(mY,mM);el("mTitle").textContent=MONTHS[mM-1]+" "+mY+" · "+cn(c[0]);
   el("mSrc").innerHTML=srcHTML(c);el("mSrc").className="srcchip";
   var h='<thead><tr><th>'+tr("ڕێکەوت")+'</th>'+TKEYS.map(function(k){return"<th>"+NAMES[k]+"</th>"}).join("")+"</tr></thead><tbody>";
@@ -568,6 +713,176 @@ el("dM").addEventListener("click",function(){dMode="m";renderAdhkar();});
 el("dE").addEventListener("click",function(){dMode="e";renderAdhkar();});
 el("dReset").addEventListener("click",function(){try{localStorage.removeItem(dKey(dMode));}catch(x){}renderAdhkar();renderShort();});
 el("dShort").addEventListener("click",function(){dMode=autoMode();setTab("adhkar");window.scrollTo(0,0);});
+/* ---- Quran reader and khatm plan ----
+   data/quran.json: s = surahs [name, transliteration, medinan?, ayahs], p/j = first ayah (1..6236) of each page/juz, v = ayahs.
+   Plan pt-khatm: {start, days, n, split, rem, done, base:[day, done at the start of that day], log:{day: done}}; days are UTC day numbers.
+   Everything stays on the phone. */
+var QD=null,QDP=null,qPage=0,qMode="s",kView="",kF=null,kDel=0,kUndo=null,QP=604;
+function qdLoad(){if(QD)return Promise.resolve(QD);if(QDP)return QDP;
+  QDP=fetch("data/quran.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var c=1;d.f=d.s.map(function(s){var x=c;c+=s[3];return x;});
+    d.pageOf=function(a){return qUp(d.p,a);};d.surahOf=function(a){return qUp(d.f,a);};d.juzOf=function(a){return qUp(d.j,a);};
+    d.jEnd=d.j.map(function(x,i){return d.pageOf(i<29?d.j[i+1]-1:6236);});QD=d;return d;}).catch(function(e){QDP=null;throw e;});
+  return QDP;}
+function qUp(a,x){var l=0,h=a.length;while(l<h){var m=(l+h)>>1;if(a[m]<=x)l=m+1;else h=m;}return l;}
+function qLastAy(p){return p<QP?QD.p[p]-1:6236;}
+function dayNum(){var n=kNow();return Date.UTC(n.y,n.m-1,n.d)/864e5;}
+function dayStr(k){var d=new Date(k*864e5);return WDAYS[d.getUTCDay()]+" "+dstr(d.getUTCDate(),MONTHS[d.getUTCMonth()],d.getUTCFullYear());}
+function dayShort(k){var d=new Date(k*864e5),m=MONTHS[d.getUTCMonth()],x=d.getUTCDate();return WDAYS[d.getUTCDay()]+" "+(LANG==="ckb"?x+"ی "+m:LANG==="en"?m+" "+x:x+" "+m);}
+function kGet(){var k=load("pt-khatm",null);return k&&k.days>0&&k.start?k:null;}
+function kPg(a){return (a-1)%QP+1;}
+function kRange(a,b){return a>=b?tr("لاپەڕە {p}",{p:kPg(b)}):tr("لاپەڕە {a} – {b}",{a:kPg(a),b:kPg(b)});}
+/* End page of each of R days, from `from` pages already read. Whole juz a day when that fits exactly. */
+function kSplit(from,total,R){var out=[],i,c,j=[];
+  for(c=0;c<total/QP;c++)QD.jEnd.forEach(function(e){if(c*QP+e>from)j.push(c*QP+e);});
+  var clean=from%QP===0||QD.jEnd.indexOf(from%QP)>=0;
+  if(clean&&j.length%R===0){for(i=1;i<=R;i++)out.push(j[i*j.length/R-1]);return out;}
+  for(i=1;i<=R;i++)out.push(from+Math.round((total-from)*i/R));return out;}
+function kNowPlan(k){var t=dayNum(),i=t-k.start,total=k.n*QP,o={i:i,total:total,left:total-k.done};
+  if(k.done>=total){o.st="fin";return o;}
+  if(i<0){o.st="pre";o.ends=kSplit(k.done,total,k.days);o.end=o.ends[0];o.from=k.done;return o;}
+  if(!k.base||k.base[0]!==t){k.base=[t,k.done];save("pt-khatm",k);}
+  o.st=i>=k.days?"late":"on";o.R=Math.max(1,k.days-i);o.from=k.base[1];o.ends=kSplit(k.base[1],total,o.R);o.end=o.ends[0];
+  o.ok=k.done>=o.end;o.next=o.R>1?kSplit(Math.max(k.done,o.end),total,o.R-1):[];
+  o.behind=o.st==="on"&&i>0&&k.base[1]<kSplit(0,total,k.days)[i-1];return o;}
+function kPrayers(o){var n=o.end-o.from;return TKEYS.map(function(p,i){return{k:p,a:o.from+Math.round(n*i/5)+1,b:o.from+Math.round(n*(i+1)/5)};}).filter(function(x){return x.b>=x.a;});}
+function kSet(d){var k=kGet();if(!k)return;kUndo={d:k.done,t:dayNum()};k.done=Math.max(0,Math.min(k.n*QP,d));(k.log=k.log||{})[dayNum()]=k.done;save("pt-khatm",k);
+  try{if(navigator.vibrate)navigator.vibrate(15);}catch(e){}kDraw();if(typeof scheduleAdhan==="function")scheduleAdhan();}
+function kBack(){if(kUndo&&kUndo.t===dayNum()){var d=kUndo.d;kSet(d);kUndo=null;kDraw();}}
+function kDraw(){renderKhatm();renderKShort();}
+function pct(k){return Math.floor(k.done/(k.n*QP)*100);}
+function kCard(k){var o,h;
+  if(!k)return '<div class="kcard"><b>'+tr("خەتمی قورئان لە ڕەمەزاندا")+'</b><span class="ks">'+tr("خشتەیەک دابنێ، ئەپەکە هەموو ڕۆژێک پێت دەڵێت لە کوێوە تا کوێ بخوێنیت.")+'</span><div class="kbtns"><button class="pri" type="button" data-k="form">'+tr("خشتە دابنێ")+'</button></div></div>';
+  o=kNowPlan(k);h='<div class="kcard"><div class="kt"><b>'+tr("خەتمی قورئان")+'</b><small>'+(o.st==="on"?tr("ڕۆژی {a} لە {b}",{a:o.i+1,b:k.days}):"")+'</small></div>';
+  if(o.st==="fin")h+='<span class="kbig">'+tr("خەتمەکەت تەواو بوو، پیرۆز بێت!")+'</span>';
+  else if(o.st==="pre")h+='<span class="kbig">'+tr("{n} ڕۆژ ماوە بۆ دەستپێکردن",{n:-o.i})+'</span><span class="ks">'+dayStr(k.start)+'</span>';
+  else if(o.ok)h+='<span class="kbig">'+tr("بەشی ئەمڕۆت تەواو کرد")+'</span>'+(o.next.length?'<span class="ks">'+tr("بەشی سبەینێ: {r}",{r:kRange(Math.max(k.done,o.end)+1,o.next[0])})+'</span>':'');
+  else{h+='<div><small>'+tr("بەشی ئەمڕۆ")+'</small><div class="kbig">'+kRange(o.from+1,o.end)+'</div><span class="ks qn" lang="ar">'+kNames(o.from+1,o.end)+'</span></div>';
+    if(o.st==="late")h+='<span class="ks">'+tr("کاتی خشتەکە تەواو بووە، {n} لاپەڕەت ماوە.",{n:o.left})+'</span>';
+    else if(o.behind)h+='<span class="ks">'+tr("بەشەکان دووبارە دابەش کرانەوە بۆ ئەوەی لە کاتی خۆیدا تەواوی بکەیت.")+'</span>';
+    if(k.split&&o.st==="on")h+='<ul class="kpr">'+kPrayers(o).map(function(x){var d=k.done>=x.b;return '<li><button type="button" class="'+(d?"on":"")+'" data-go="'+kPg(d?x.a:Math.max(x.a,k.done+1))+'"><span>'+(d?"✓ ":"")+NAMES[x.k]+'</span><span>'+kRange(x.a,x.b)+'</span></button></li>';}).join("")+'</ul>';}
+  h+='<div class="kbar" aria-hidden="true"><span style="width:'+(k.done/o.total*100).toFixed(1)+'%"></span></div><small>'+tr("{a} لە {b} لاپەڕە · {p}٪",{a:k.done,b:o.total,p:pct(k)})+'</small><div class="kbtns">';
+  if((o.st==="on"||o.st==="late")&&!o.ok)h+='<button class="pri" type="button" data-go="'+kPg(k.done+1)+'">'+tr("دەستپێکردنی خوێندن")+'</button><button type="button" data-k="today">'+tr("تەواوم کرد")+'</button>';
+  if(kUndo&&kUndo.t===dayNum()&&kUndo.d<k.done)h+='<button type="button" data-k="undo">'+tr("گەڕاندنەوە")+'</button>';
+  return h+'<button type="button" data-k="'+(o.st==="fin"?"form":"plan")+'">'+tr(o.st==="fin"?"خشتە دابنێ":"خشتەی تەواو")+'</button></div></div>';}
+function kNames(a,b){var s1=QD.surahOf(QD.p[kPg(a)-1]),s2=QD.surahOf(qLastAy(kPg(b)));return QD.s[s1-1][0]+(s1===s2?"":" ← "+QD.s[s2-1][0]);}
+function ramStart(){var r=null;try{r=ramInfo||ramCalc(kNow());}catch(e){}if(!r)return null;return r.inR?dayNum()-r.day+1:r.date.getTime()/864e5;}
+function kFormOpen(){var k=kGet(),t=dayNum(),r=ramStart();if(k&&k.done>=k.n*QP)k=null;
+  if(k)kF={start:k.start,days:k.days,n:k.n,split:!!k.split,rem:k.rem||"",mode:k.start===t?"now":"ram"};
+  else{var inR=r!==null&&r<=t;kF={start:r===null?t:Math.max(r,t),days:inR?Math.max(1,29-(t-r)):29,n:1,split:false,rem:"isha",mode:r===null||inR?"now":"ram"};}
+  kView="form";kDraw();window.scrollTo(0,0);}
+function kForm(){var f=kF,B=function(on,a,t){return '<button class="btn" type="button" aria-pressed="'+!!on+'" '+a+'>'+t+'</button>';},pg=Math.ceil(f.n*QP/f.days);
+  return '<div class="panel"><p class="ptitle">'+tr("خەتمی قورئان")+'</p><div class="kform">'+
+   '<div><span class="kl">'+tr("دەستپێک")+'</span><div class="row">'+(ramStart()!==null&&ramStart()>dayNum()?B(f.mode==="ram",'data-f="ram"',tr("یەکەمی ڕەمەزان")):"")+B(f.mode==="now",'data-f="now"',tr("ئەمڕۆ"))+'</div>'+
+   '<div class="step" style="margin-top:8px"><button class="btn" type="button" data-f="s-" aria-label="'+tr("ڕۆژێک پێشتر")+'">−</button><b>'+dayStr(f.start)+'</b><button class="btn" type="button" data-f="s+" aria-label="'+tr("ڕۆژێک دواتر")+'">+</button></div>'+
+   (f.mode==="ram"?'<p class="note" style="margin:6px 2px 0">'+tr("ئەگەر بینینی مانگ جیاواز بوو، ڕۆژەکە لێرە بگۆڕە.")+'</p>':'')+'</div>'+
+   '<div><span class="kl">'+tr("ماوە بە ڕۆژ")+'</span><div class="step"><button class="btn" type="button" data-f="d-" aria-label="'+tr("ڕۆژێک کەمتر")+'">−</button><b>'+tr("{n} ڕۆژ",{n:f.days})+'</b><button class="btn" type="button" data-f="d+" aria-label="'+tr("ڕۆژێک زیاتر")+'">+</button></div>'+
+   (f.mode==="ram"&&f.days>=30?'<p class="note" style="margin:6px 2px 0">'+tr("ڕەمەزان لەوانەیە ٢٩ ڕۆژ بێت، بۆیە ٢٩ ڕۆژ دڵنیاترە.")+'</p>':'')+'</div>'+
+   '<div><span class="kl">'+tr("ژمارەی خەتم")+'</span><div class="row">'+[1,2,3].map(function(x){return B(f.n===x,'data-f="n'+x+'"',x);}).join("")+'</div></div>'+
+   '<div><span class="kl">'+tr("خوێندنی هەر ڕۆژێک")+'</span><div class="row">'+B(!f.split,'data-f="one"',tr("بە یەکجار"))+B(f.split,'data-f="five"',tr("دوای ٥ نوێژەکە"))+'</div></div>'+
+   (NATIVE?'<label><span class="kl">'+tr("بیرخستنەوە")+'</span><select id="kRem"><option value="">'+tr("بێ بیرخستنەوە")+'</option>'+TKEYS.map(function(p){return '<option value="'+p+'"'+(f.rem===p?" selected":"")+'>'+tr("دوای نوێژی {p}",{p:NAMES[p]})+'</option>';}).join("")+'</select></label>':'')+
+   '<div class="ksum">'+tr("ڕۆژی نزیکەی {n} لاپەڕە · تەواو دەبێت لە {d}",{n:pg,d:dayStr(f.start+f.days-1)})+(f.split?"<br>"+tr("دوای هەر نوێژێک نزیکەی {n} لاپەڕە",{n:Math.max(1,Math.round(pg/5))}):"")+'</div>'+
+   '<button class="btn wide pri" type="button" data-f="save">'+tr("خشتەکە پاشەکەوت بکە")+'</button><button class="btn wide" type="button" data-f="back">'+tr("گەڕانەوە")+'</button></div></div>';}
+function kPlan(k){var o=kNowPlan(k),rows=[],i,t=dayNum(),prev=0,log=k.log||{};
+  for(i=0;i<k.days;i++){var d=k.start+i,cls="",qi=i+1,p="",sub="",go=0;
+    if(o.st!=="pre"&&d<t){var v=log[d];if(v!=null&&v>prev){cls="ok";qi="✓";p=kRange(prev+1,v);go=kPg(prev+1);prev=v;}else sub=tr("نەخوێنراوەتەوە");}
+    else if(o.st==="fin"){if(d===t&&log[d]>prev){cls="ok";qi="✓";p=kRange(prev+1,log[d]);go=kPg(prev+1);prev=log[d];}}
+    else{var a,b;if(o.st==="pre"){a=(i?o.ends[i-1]:o.from)+1;b=o.ends[i];}
+      else if(d===t){a=o.from+1;b=Math.max(o.end,k.done);cls=o.ok?"ok":"now";if(o.ok)qi="✓";}
+      else{var z=i-o.i-1;a=(z?o.next[z-1]:Math.max(o.end,k.done))+1;b=o.next[z];}
+      if(b<a)continue;p=kRange(a,b);sub='<span class="qn" lang="ar">'+kNames(a,b)+'</span>';go=kPg(a);}
+    rows.push('<li class="'+cls+'"><button type="button"'+(go?' data-go="'+go+'"':'')+'><span class="qi">'+qi+'</span><span><span class="cn">'+dayShort(d)+'</span><span class="cs">'+sub+'</span></span><span class="kp">'+p+'</span></button></li>');}
+  return '<div class="panel"><p class="ptitle">'+tr("خشتەی تەواو")+'</p><p class="note" style="margin-top:2px">'+tr("{a} لە {b} لاپەڕە · {p}٪",{a:k.done,b:o.total,p:pct(k)})+'</p><ul class="kdays">'+rows.join("")+'</ul></div>'+
+   '<div class="kform" style="padding:14px 0 0;gap:8px"><button class="btn wide" type="button" data-f="back">'+tr("گەڕانەوە")+'</button><button class="btn wide" type="button" data-k="form">'+tr("دەستکاری خشتەکە")+'</button><button class="btn wide bad" type="button" data-k="del">'+tr(kDel?"دڵنیایت؟ دووبارە دابگرە بۆ سڕینەوە":"سڕینەوەی خشتەکە")+'</button></div>';}
+function renderKhatm(){if(!QD||view!=="quran")return;var k=kGet();if(kView==="plan"&&!k)kView="";
+  el("kBox").innerHTML=kView==="form"?kForm():kView==="plan"?kPlan(k):kCard(k);el("qHome").hidden=kView!=="";
+  var l=load("pt-q-last",0);el("qLast").hidden=!l;if(l)el("qLastS").innerHTML=qWhereP(l);}
+function qWhereP(p){return '<span class="qn" lang="ar">'+QD.s[QD.surahOf(QD.p[p-1])-1][0]+'</span> · '+tr("لاپەڕە {p}",{p:p});}
+function renderKShort(){var b=el("kShort"),k=kGet();if(!k){b.hidden=true;return;}
+  qdLoad().then(function(){k=kGet();if(!k){b.hidden=true;return;}var o=kNowPlan(k);b.hidden=o.st==="fin"||(o.st==="pre"&&o.i<-7);if(b.hidden)return;
+    el("kShortS").textContent=o.st==="pre"?tr("{n} ڕۆژ ماوە بۆ دەستپێکردن",{n:-o.i}):o.ok?tr("بەشی ئەمڕۆت تەواو کرد"):tr("بەشی ئەمڕۆ")+": "+kRange(k.done+1,o.end);}).catch(function(){b.hidden=true;});}
+function renderQList(){if(!QD)return;var h="";
+  document.querySelectorAll("[data-ql]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ql")===qMode);});
+  function row(p,i,t,s){return '<li><button type="button" data-go="'+p+'"><span class="qi">'+i+'</span><span>'+t+(s?'<span class="cs">'+s+'</span>':'')+'</span><span class="qp">'+tr("لاپەڕە {p}",{p:p})+'</span></button></li>';}
+  if(qMode==="s")h=QD.s.map(function(s,i){return row(QD.pageOf(QD.f[i]),i+1,'<span class="qn" lang="ar">'+s[0]+'</span>',(LANG==="en"?s[1]+" · ":"")+tr(s[2]?"{n} ئایەت · مەدەنی":"{n} ئایەت · مەککی",{n:s[3]}));}).join("");
+  else if(qMode==="j")h=QD.j.map(function(a,i){var s=QD.surahOf(a);return row(QD.pageOf(a),i+1,'<span class="cn">'+tr("جوزئی {j}",{j:i+1})+'</span>','<span class="qn" lang="ar" style="font-size:1rem">'+QD.s[s-1][0]+' '+arN(a-QD.f[s-1]+1)+'</span>');}).join("");
+  else h=load("pt-q-marks",[]).map(function(p){return row(p,"★",'<span class="qn" lang="ar">'+QD.s[QD.surahOf(QD.p[p-1])-1][0]+'</span>',tr("جوزئی {j}",{j:QD.juzOf(QD.p[p-1])}));}).join("")||'<li><span class="note" style="padding:12px 0">'+tr("هێشتا هیچ لاپەڕەیەکت نیشانە نەکردووە.")+'</span></li>';
+  el("qList").innerHTML=h;}
+function showQuran(){if(!QD)el("kBox").innerHTML='<p class="note">'+tr("قورئان ئامادە دەکرێت…")+'</p>';
+  qdLoad().then(function(){if(view!=="quran")return;renderKhatm();renderQList();}).catch(function(){el("kBox").innerHTML='<p class="note">'+tr("نەتوانرا قورئان بکرێتەوە. دووبارە هەوڵ بدەرەوە.")+'</p>';});}
+/* reader */
+var rSize=load("pt-q-size",1.6),rLock=null;
+function rDraw(){var p=qPage,a=QD.p[p-1],z=qLastAy(p),h="",s,n,i,ns=[];
+  for(i=a;i<=z;i++){s=QD.surahOf(i);n=i-QD.f[s-1]+1;if(ns.indexOf(s)<0)ns.push(s);
+    if(n===1)h+='<span class="sh">سُورَةُ '+QD.s[s-1][0]+'</span>'+(s!==1&&s!==9?'<span class="bs">'+QD.v[0]+'</span>':'');
+    h+='<span class="ay'+(i===tA?' sel':'')+'" data-a="'+i+'">'+QD.v[i-1]+'\u00a0<span class="an">'+arN(n)+'</span></span> ';}
+  el("rText").innerHTML=h;el("rText").className="rt"+(p<3?" short":"");el("rText").style.fontSize=rSize+"rem";el("rBody").scrollTop=0;
+  el("rName").textContent=ns.map(function(x){return QD.s[x-1][0];}).join(" · ");el("rInfo").textContent=tr("جوزئی {j} · لاپەڕە {p}",{j:QD.juzOf(a),p:p});
+  el("rPrev").disabled=p<=1;el("rNext").disabled=p>=QP;el("rBm").setAttribute("aria-pressed",load("pt-q-marks",[]).indexOf(p)>=0);save("pt-q-last",p);rMarkDraw();}
+/* what the big button does on this page: mark read, undo, or go back to the khatm */
+function rAct(){var k=kGet();if(!k||k.done>=k.n*QP||dayNum()<k.start)return null;
+  var abs=Math.floor(k.done/QP)*QP+qPage,d=abs-k.done;
+  if(d<=0&&d>-30)return{t:"done",k:k};if(d>30||d<=-30)return{t:"back",p:kPg(k.done+1)};return{t:"mark",abs:abs,k:k};}
+function rMarkDraw(){var b=el("rMark"),a=rAct();b.style.visibility=a?"visible":"hidden";if(!a)return;b.className=a.t==="done"?"done":a.t==="back"?"alt":"";
+  if(a.t==="mark")b.textContent=tr("تا ئێرە خوێندم");else if(a.t==="back")b.textContent=tr("بگەڕێوە بۆ خەتم · لاپەڕە {p}",{p:a.p});
+  else{var o=kNowPlan(a.k);b.textContent="✓ "+tr(o.ok?"بەشی ئەمڕۆ تەواو بوو":"خوێندراوە");}}
+function rGo(p){qPage=Math.max(1,Math.min(QP,p));if(tA&&(tA<QD.p[qPage-1]||tA>qLastAy(qPage)))tA=QD.p[qPage-1];rDraw();if(tA)tDraw();}
+/* Kurdish tafsir: tap a verse. The text is shown exactly as QuranEnc.com publishes it (their terms: no changes, name the source and version). */
+var tA=0,TF=null,TFP=null;
+function tLoad(){if(TF)return Promise.resolve(TF);return TFP||(TFP=fetch("data/tafsir-ku.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){return TF=d.t;}).catch(function(e){TFP=null;throw e;}));}
+function tDraw(){var a=tA,s=QD.surahOf(a);el("tSheet").hidden=false;el("tT").innerHTML='<span class="qn" lang="ar">'+QD.s[s-1][0]+'</span> · '+tr("ئایەتی {n}",{n:a-QD.f[s-1]+1});
+  el("tPrev").disabled=a<=1;el("tNext").disabled=a>=6236;if(!TF)el("tText").textContent=tr("تەفسیر ئامادە دەکرێت…");
+  tLoad().then(function(t){if(tA===a){el("tText").textContent=t[a-1];el("tBody").scrollTop=0;}}).catch(function(){if(tA===a)el("tText").textContent=tr("نەتوانرا تەفسیر بکرێتەوە.");});}
+function tOpen(a){tA=a;var p=QD.pageOf(a);if(p!==qPage){qPage=p;rDraw();}
+  document.querySelectorAll("#rText .ay").forEach(function(x){x.classList.toggle("sel",+x.getAttribute("data-a")===a);});tDraw();
+  var e=document.querySelector("#rText .ay.sel"),b=el("rBody");if(e){var r=e.getBoundingClientRect(),q=b.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)b.scrollTop+=r.top-q.top-14;}}
+function tHide(){tA=0;el("tSheet").hidden=true;document.querySelectorAll("#rText .ay.sel").forEach(function(x){x.classList.remove("sel");});}
+el("rText").addEventListener("click",function(e){var x=e.target.closest(".ay");if(!x)return;var a=+x.getAttribute("data-a");if(a===tA)tHide();else tOpen(a);});
+el("rTf").addEventListener("click",function(){if(tA)tHide();else tOpen(QD.p[qPage-1]);});
+el("tClose").addEventListener("click",tHide);el("tPrev").addEventListener("click",function(){tOpen(tA-1);});el("tNext").addEventListener("click",function(){tOpen(tA+1);});
+function rOpen(p){qdLoad().then(function(){var was=!el("reader").hidden;el("reader").hidden=false;document.body.classList.add("reading");rGo(p);
+  if(!was){try{history.pushState({q:1},"");}catch(e){}try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){if(el("reader").hidden)l.release();else rLock=l;}).catch(function(){});}catch(e){}}});}
+function rHide(){if(el("reader").hidden)return;if(tA){tHide();try{history.pushState({q:1},"");return;}catch(e){}}el("reader").hidden=true;document.body.classList.remove("reading");if(rLock){try{rLock.release();}catch(e){}rLock=null;}kDraw();renderQList();}
+window.addEventListener("popstate",rHide);
+el("rClose").addEventListener("click",function(){tHide();if(history.state&&history.state.q)history.back();else rHide();});
+el("rPrev").addEventListener("click",function(){rGo(qPage-1);});el("rNext").addEventListener("click",function(){rGo(qPage+1);});
+el("rSm").addEventListener("click",function(){rSize=Math.max(1.1,+(rSize-.15).toFixed(2));save("pt-q-size",rSize);el("rText").style.fontSize=rSize+"rem";});
+el("rLg").addEventListener("click",function(){rSize=Math.min(3,+(rSize+.15).toFixed(2));save("pt-q-size",rSize);el("rText").style.fontSize=rSize+"rem";});
+el("rBm").addEventListener("click",function(){var m=load("pt-q-marks",[]),i=m.indexOf(qPage);if(i<0){m.push(qPage);m.sort(function(a,b){return a-b;});}else m.splice(i,1);save("pt-q-marks",m);el("rBm").setAttribute("aria-pressed",i<0);});
+el("rMark").addEventListener("click",function(){var a=rAct();if(!a)return;if(a.t==="back")return rGo(a.p);if(a.t==="mark"){kSet(a.abs);rMarkDraw();}});
+(function(){var x=0,y=0,b=el("rBody");b.addEventListener("touchstart",function(e){x=e.touches.length===1?e.touches[0].clientX:NaN;y=e.touches[0].clientY;},{passive:true});
+  b.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.6)rGo(qPage+(dx>0?1:-1));},{passive:true});})();
+document.addEventListener("keydown",function(e){if(el("reader").hidden)return;if(e.key==="ArrowLeft")rGo(qPage+1);else if(e.key==="ArrowRight")rGo(qPage-1);else if(e.key==="Escape")el("rClose").click();});
+el("qLast").addEventListener("click",function(){rOpen(load("pt-q-last",1));});
+el("kShort").addEventListener("click",function(){kView="";setTab("quran");window.scrollTo(0,0);});
+el("p-quran").addEventListener("change",function(e){if(e.target.id==="kRem")kF.rem=e.target.value;});
+el("p-quran").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var g=b.getAttribute("data-go"),k=b.getAttribute("data-k"),f=b.getAttribute("data-f"),q=b.getAttribute("data-ql"),K=kGet();
+  if(k!=="del")kDel=0;
+  if(g)return rOpen(+g);
+  if(q){qMode=q;return renderQList();}
+  if(k==="form")return kFormOpen();
+  if(k==="plan"){kView="plan";kDraw();window.scrollTo(0,0);return;}
+  if(k==="undo")return kBack();
+  if(k==="today"){var o=kNowPlan(K);return kSet(Math.max(K.done,o.end));}
+  if(k==="del"){if(!kDel){kDel=1;return kDraw();}kDel=0;kUndo=null;try{localStorage.removeItem("pt-khatm");}catch(x){}kView="";kDraw();scheduleAdhan();return;}
+  if(!f)return;var t=dayNum();
+  if(f==="back"){kView=kView==="form"&&K&&K.done<K.n*QP?"plan":"";kDraw();window.scrollTo(0,0);return;}
+  if(f==="ram"){kF.mode="ram";kF.start=ramStart();}
+  else if(f==="now"){kF.mode="now";kF.start=t;}
+  else if(f==="s-"){if(kF.start>t||(K&&K.start<=t))kF.start--;}else if(f==="s+")kF.start++;
+  else if(f==="d-")kF.days=Math.max(1,kF.days-1);else if(f==="d+")kF.days=Math.min(365,kF.days+1);
+  else if(f.charAt(0)==="n")kF.n=+f.charAt(1);else if(f==="one")kF.split=false;else if(f==="five")kF.split=true;
+  else if(f==="save"){var keep=K&&K.done<K.n*QP,N={start:kF.start,days:kF.days,n:kF.n,split:kF.split,rem:kF.rem,done:keep?Math.min(K.done,kF.n*QP):0,log:keep?K.log||{}:{},base:null};
+    save("pt-khatm",N);kUndo=null;kView="plan";kDraw();window.scrollTo(0,0);scheduleAdhan();return;}
+  kDraw();});
+/* native daily reminder: its own quiet channel, never the adhan sound */
+function khatmNotes(nowT){var k=kGet();if(!k||!k.rem||!QD||k.done>=k.n*QP)return[];var n=kNow(),t0=dayNum(),o=kNowPlan(k),out=[];
+  for(var i=0;i<6;i++){var day=t0+i;if(day<k.start||day>=k.start+k.days||(i===0&&o.ok))continue;
+    var d=new Date(day*864e5),t=times(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),CITIES[cityIdx]),at=day*864e5+(t[k.rem]+20)*60000-TZ*3600e3;if(at<nowT+3000)continue;
+    var x={id:2000+i,title:tr("📖 بەشی ئەمڕۆی قورئان"),body:tr("کاتی خوێندنی بەشی ئەمڕۆتە بۆ خەتم."),schedule:{at:new Date(at)}};
+    if(ANDROID){x.channelId="khatm";x.smallIcon="ic_stat_menare";x.iconColor="#E3A72F";x.schedule.allowWhileIdle=true;}out.push(x);}
+  return out;}
+function khatmReady(){if(!kGet())return Promise.resolve();return qdLoad().then(function(){return ANDROID?LN("createChannel",{id:"khatm",name:tr("خەتمی قورئان"),importance:3,visibility:1}):null;}).catch(function(){});}
 // Qibla compass
 var KAABA=[21.4225,39.8262],qPos=null,qHead=null,qShown=0,qOn=false,qVib=false;
 function qBearing(lat,lon){var r=Math.PI/180,p1=lat*r,p2=KAABA[0]*r,dl=(KAABA[1]-lon)*r;
@@ -602,7 +917,7 @@ el("qGps").addEventListener("click",function(){var b=this;if(!navigator.geolocat
   navigator.geolocation.getCurrentPosition(function(p){qPos=[p.coords.latitude,p.coords.longitude];b.disabled=false;b.textContent=tr("شوێنی ئێستام بەکاربهێنە");qRender();},
     function(){b.disabled=false;b.textContent=tr("شوێنی ئێستام بەکاربهێنە");el("qState").textContent=tr("شوێنەکەت نەدۆزرایەوە، شاری هەڵبژێردراو بەکاردێت.");},{enableHighAccuracy:true,timeout:10000});});
 function qShow(){qRender();}
-function renderAll(){lastKey="";if(!qPos&&view==="qibla")qRender();renderToday();renderMonth();renderShort();tick();}
+function renderAll(){lastKey="";if(!qPos&&view==="qibla")qRender();renderToday();renderMonth();renderShort();renderKShort();tick();}
 /* ---- Nearby mosques: OpenStreetMap (Overpass) + Leaflet, directions open in Google Maps ---- */
 var MQ_SRV=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
 /* the mosque list is rebuilt every week on the website; the app downloads it (no Overpass needed) */
@@ -710,21 +1025,21 @@ function ampm(min){min=fix(min,1440);return tr(min<720?"پ.ن":"د.ن");}
 function doSchedule(){
   adhanPerm().then(function(ok){
     if(!ok){el("adhanSt").textContent=tr("ڕێگە بە Notifications نەدراوە — لە Settings چالاکی بکە");return;}
-    return LN("getPending").then(function(r){
+    return khatmReady().then(function(){return LN("getPending");}).then(function(r){
       var ids=(r.notifications||[]).map(function(x){return{id:x.id};});
       return ids.length?LN("cancel",{notifications:ids}):null;
     }).then(function(){
-      var c=CITIES[cityIdx],n=kNow(),list=[],nowT=Date.now(),id=1,last=0;
+      var c=CITIES[cityIdx],n=kNow(),list=[],nowT=Date.now(),id=1,last=0,kn=khatmNotes(nowT),cap=58-kn.length;
       for(var k=0;k<13;k++){
         var dt=new Date(Date.UTC(n.y,n.m-1,n.d+k)),y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate(),t=times(y,m,d,c);
         TKEYS.forEach(function(key){
-          if(!bells[key]||list.length>=58)return;
+          if(!bells[key]||list.length>=cap)return;
           var at=Date.UTC(y,m-1,d)+t[key]*60000-TZ*3600e3;if(at<nowT+3000)return;
           list.push(nMsg({id:id++,title:tr("🕌 کاتی بانگی {p}",{p:NAMES[key]}),body:cn(c[0])+" · "+fmt(t[key],true)+" "+ampm(t[key]),sound:"adhan.wav",schedule:{at:new Date(at)}}));last=at;});
       }
       if(last)list.push(nMsg({id:id++,title:tr("منارە"),body:tr("ئەپەکە بکەرەوە بۆ ئەوەی کاتەکانی بانگ نوێ بکرێنەوە"),schedule:{at:new Date(last+120000)}}));
-      if(!list.length){el("adhanSt").textContent=tr("هیچ بانگێک هەڵنەبژێردراوە");return;}
-      return LN("schedule",{notifications:list}).then(exactOK).then(function(ex){el("adhanSt").textContent=tr("✓ {n} بانگ ڕێکخراوە · {c}",{n:list.length-1,c:cn(c[0])})+(ex?"":" · "+tr("بۆ ئەوەی بانگ لە خولەکی خۆیدا بێت، لە Settings «Alarms & reminders» چالاک بکە"));});
+      if(!list.length){el("adhanSt").textContent=tr("هیچ بانگێک هەڵنەبژێردراوە");return kn.length?LN("schedule",{notifications:kn}):null;}
+      return LN("schedule",{notifications:list.concat(kn)}).then(exactOK).then(function(ex){el("adhanSt").textContent=tr("✓ {n} بانگ ڕێکخراوە · {c}",{n:list.length-1,c:cn(c[0])})+(ex?"":" · "+tr("بۆ ئەوەی بانگ لە خولەکی خۆیدا بێت، لە Settings «Alarms & reminders» چالاک بکە"));});
     });
   }).catch(function(e){el("adhanSt").textContent=tr("هەڵە: ")+((e&&e.message)||e);});
 }
