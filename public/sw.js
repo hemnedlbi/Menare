@@ -1,4 +1,4 @@
-const CACHE="menare-v26";
+const CACHE="menare-v27";
 const FILES=["./","index.html","manifest.webmanifest","fonts/SarkarAljazeera-Regular.woff2","fonts/SarkarAljazeera-Bold.woff2","fonts/Amiri-Regular.woff2","fonts/Amiri-Bold.woff2","fonts/UthmanicHafs-v22.ttf","fonts/SarkarAljazeera-Tafsir.woff2","data/quran.json","data/tafsir-ku.json",
  "icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","vendor/leaflet/leaflet.js","vendor/leaflet/leaflet.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
